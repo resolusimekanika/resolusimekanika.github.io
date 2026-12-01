@@ -1483,7 +1483,7 @@ body.worm-community-archives-page {
 .about-page .about-links a {
   font-size: 11px;
   line-height: 1.3;
-  letter-spacing: 0;
+  letter-spacing: .08em;
   text-transform: lowercase;
 }
 
