@@ -6,7 +6,7 @@
   <link rel="icon" href="/favicon.ico?v=favicon-v4" sizes="any">
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-black.png?v=favicon-v4">
 <title>TENTANG RESOLUSI MEKANIKA — Resolusi Mekanika</title>
-  <link rel="stylesheet" href="/css/site.css?v=about-margin-links-v2">
+  <link rel="stylesheet" href="/css/site.css?v=about-animation-v1">
   <!-- Chrome-only cursor fallback: inline + data URI so there is no cache or load race -->
   <style id="chrome-custom-cursor-style">
     #chrome-custom-cursor {
@@ -124,6 +124,9 @@
 </head>
 
 <body class="index-page about-page">
+  <div class="about-background" aria-hidden="true">
+    <img id="about-background-animation" alt="" decoding="async" hidden>
+  </div>
   <header class="site-header">
 
     <nav class="primary-nav" aria-label="Primary navigation">
@@ -210,5 +213,6 @@
 
   <script src="/js/language.js?v=about-text-v1"></script>
     <script src="/js/favicon-cycle.js?v=4"></script>
+  <script src="/tentang/background.js?v=1"></script>
 </body>
 </html>
