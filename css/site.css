@@ -1630,3 +1630,60 @@ body.about-page {
 @media (prefers-reduced-motion: reduce) {
   .about-page .about-background img { display: none; }
 }
+
+
+/* About: two editorial text tabs, with copy following the site language. */
+.about-page .section-index .about-tabs {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .32em;
+  font-size: clamp(15px, 2.7vw, 32px);
+  font-style: normal;
+  line-height: 1.2;
+}
+.about-page .section-index .about-tabs:hover {
+  font-style: normal;
+}
+.about-page .about-tabs button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.about-page .about-tabs button[aria-selected="false"] {
+  opacity: .65;
+}
+.about-page .about-tabs button[aria-selected="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.about-page .about-tabs button:hover,
+.about-page .about-tabs button:focus-visible {
+  opacity: 1;
+  font-style: italic;
+}
+.about-page .about-tabs button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+.about-page .about-panel[hidden] {
+  display: none;
+}
+.about-page .about-language p {
+  margin: 0 0 1.35em;
+}
+.about-page .about-language p:last-child {
+  margin-bottom: 0;
+}
+html[lang="id"] .about-page .about-language[lang="en"],
+html[lang="en"] .about-page .about-language[lang="id"] {
+  display: none;
+}
