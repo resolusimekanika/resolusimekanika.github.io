@@ -121,6 +121,17 @@
       }, true);
     })();
   </script>
+  <style>
+    .about-page .worm-submission { box-sizing: border-box; background: #353535; color: #e8e8e4; border: 0; padding: clamp(18px, 3vw, 30px); color-scheme: dark; }
+    .about-page .worm-submission .worm-archive-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 22px; }
+    .about-page .worm-submission .worm-archive-links a { color: #e8e8e4; text-decoration: underline; text-underline-offset: 3px; }
+    .about-page .worm-submission .worm-archive-links a:hover { font-style: italic; }
+    .about-page .worm-submission input:not([type="checkbox"]), .about-page .worm-submission textarea { background: #292929; color: #e8e8e4; border-color: #8a8a8a; }
+    .about-page .worm-submission input::file-selector-button, .about-page .worm-submission button { background: #e8e8e4; color: #252525; border-color: #aaa; }
+    .about-page .worm-submission button:hover:not(:disabled), .about-page .worm-submission input::file-selector-button:hover { background: #252525; color: #e8e8e4; }
+    .about-page .worm-submission :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .about-page .worm-permission input, .about-page .worm-submission progress { accent-color: #e8e8e4; }
+  </style>
 </head>
 
 <body class="index-page about-page">
@@ -182,6 +193,10 @@
       <section class="worm-submission" aria-labelledby="worm-submission-title">
         <h2 id="worm-submission-title">W O R M — <span class="worm-language" lang="id">arsip komunitas</span><span class="worm-language" lang="en">community archive</span></h2>
         <p><span class="worm-language" lang="id">Bagikan dokumentasi WORM dalam aksi. Unggah berkas asli; kiriman ditinjau oleh Resolusi Mekanika sebelum dipublikasikan dalam arsip komunitas.</span><span class="worm-language" lang="en">Share documentation of your WORM in action. Upload original files; contributions are reviewed by Resolusi Mekanika before publication in the community archive.</span></p>
+        <nav class="worm-archive-links" aria-label="WORM">
+          <a href="/projects/worm-zine/"><span class="worm-language" lang="id">WORM — zine kolektif</span><span class="worm-language" lang="en">WORM — collective zine</span></a>
+          <a href="/projects/worm-community-archives/"><span class="worm-language" lang="id">WORM — arsip komunitas</span><span class="worm-language" lang="en">WORM — community archives</span></a>
+        </nav>
         <form id="worm-form" enctype="multipart/form-data" novalidate>
           <fieldset id="worm-fields" disabled>
             <label for="worm-files"><span class="worm-language" lang="id">unggah gambar / video</span><span class="worm-language" lang="en">upload images / videos</span></label>
