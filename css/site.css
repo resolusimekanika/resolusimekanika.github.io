@@ -1719,3 +1719,20 @@ html[lang="id"] .worm-language[lang="en"], html[lang="en"] .worm-language[lang="
   .about-page .worm-submission input:not([type="checkbox"]), .about-page .worm-submission textarea { font-size: 16px; }
   .about-page .worm-submission { max-width: 100%; }
 }
+
+/* Both WORM project pages: legible black navigation and links on archival paper. */
+.worm-community-archives-page .primary-nav a,
+.worm-community-archives-page .wordmark,
+.worm-community-archives-page .wordmark-hover,
+.worm-community-archives-page .language-switch,
+.worm-community-archives-page .language-switch button,
+.worm-community-archives-page .gallery-text,
+.worm-community-archives-page .gallery-status,
+.worm-community-archives-page a { color: #000; }
+.worm-community-archives-page .primary-nav a:hover,
+.worm-community-archives-page .primary-nav a:focus-visible,
+.worm-community-archives-page .language-switch button:hover,
+.worm-community-archives-page .language-switch button:focus-visible,
+.worm-community-archives-page .language-switch button.is-active,
+.worm-community-archives-page .project-sibling-links a:hover,
+.worm-community-archives-page .project-sibling-links a:focus-visible { color: #000; text-decoration: underline; text-underline-offset: 3px; }
