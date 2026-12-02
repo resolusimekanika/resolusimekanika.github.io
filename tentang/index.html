@@ -121,17 +121,7 @@
       }, true);
     })();
   </script>
-  <style>
-    .about-page .worm-submission { box-sizing: border-box; background: #353535; color: #e8e8e4; border: 0; padding: clamp(18px, 3vw, 30px); color-scheme: dark; }
-    .about-page .worm-submission .worm-archive-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 22px; }
-    .about-page .worm-submission .worm-archive-links a { color: #e8e8e4; text-decoration: underline; text-underline-offset: 3px; }
-    .about-page .worm-submission .worm-archive-links a:hover { font-style: italic; }
-    .about-page .worm-submission input:not([type="checkbox"]), .about-page .worm-submission textarea { background: #292929; color: #e8e8e4; border-color: #8a8a8a; }
-    .about-page .worm-submission input::file-selector-button, .about-page .worm-submission button { background: #e8e8e4; color: #252525; border-color: #aaa; }
-    .about-page .worm-submission button:hover:not(:disabled), .about-page .worm-submission input::file-selector-button:hover { background: #252525; color: #e8e8e4; }
-    .about-page .worm-submission :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    .about-page .worm-permission input, .about-page .worm-submission progress { accent-color: #e8e8e4; }
-  </style>
+  
   <style>
     #about-panel-dw .about-project-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     #about-panel-dw .about-project-link:hover, #about-panel-dw .about-project-link:focus-visible { text-decoration-thickness: 2px; }
@@ -195,36 +185,7 @@
         <p>Resolusi Mekanika believes in the now and in our collective capacity to change. It encourages the production and circulation of physical materials, audio-sonic works, software, project diagrams, films, and other forms of knowledge that invite participation rather than passive consumption.</p>
         <p>Call us pacifists, or call us stone carvers attempting to leave something conceivable for generations to come. We embrace the silliness of these propositions themselves. Humor allows us to entertain possibilities, receive criticism, and recognize our own contradictions. Comedy is one of the ways this movement grounds itself.</p>
       </div>
-      <section class="worm-submission" aria-labelledby="worm-submission-title">
-        <h2 id="worm-submission-title">W O R M — <span class="worm-language" lang="id">arsip komunitas</span><span class="worm-language" lang="en">community archive</span></h2>
-        <p><span class="worm-language" lang="id">Bagikan dokumentasi WORM dalam aksi. Unggah berkas asli; kiriman ditinjau oleh Resolusi Mekanika sebelum dipublikasikan dalam arsip komunitas.</span><span class="worm-language" lang="en">Share documentation of your WORM in action. Upload original files; contributions are reviewed by Resolusi Mekanika before publication in the community archive.</span></p>
-        <nav class="worm-archive-links" aria-label="WORM">
-          <a href="/projects/worm-zine/"><span class="worm-language" lang="id">WORM — zine kolektif</span><span class="worm-language" lang="en">WORM — collective zine</span></a>
-          <a href="/projects/worm-community-archives/"><span class="worm-language" lang="id">WORM — arsip komunitas</span><span class="worm-language" lang="en">WORM — community archives</span></a>
-        </nav>
-        <form id="worm-form" enctype="multipart/form-data" novalidate>
-          <fieldset id="worm-fields" disabled>
-            <label for="worm-files"><span class="worm-language" lang="id">unggah gambar / video</span><span class="worm-language" lang="en">upload images / videos</span></label>
-            <input type="file" id="worm-files" name="files" multiple required accept=".jpg,.jpeg,.png,.gif,.webp,.heic,.heif,.tif,.tiff,.mp4,.mov,.m4v,.webm,.avi,image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,image/tiff,video/mp4,video/quicktime,video/webm,video/x-m4v,video/x-msvideo" aria-describedby="worm-file-help">
-            <p class="worm-hint" id="worm-file-help"><span class="worm-language" lang="id">Maks. 5 berkas, total 40 MB. Tidak dikompresi oleh situs.</span><span class="worm-language" lang="en">Up to 5 files, 40 MB total. No compression by this site.</span></p>
-            <p id="worm-file-summary" class="worm-hint" aria-live="polite"></p>
-            <label for="worm-name"><span class="worm-language" lang="id">nama / nama samaran</span><span class="worm-language" lang="en">name / alias</span></label>
-            <input type="text" id="worm-name" name="name" maxlength="120" autocomplete="off">
-            <label for="worm-location"><span class="worm-language" lang="id">lokasi</span><span class="worm-language" lang="en">location</span></label>
-            <input type="text" id="worm-location" name="location" maxlength="200" autocomplete="off">
-            <label for="worm-notes"><span class="worm-language" lang="id">informasi tambahan</span><span class="worm-language" lang="en">additional information</span></label>
-            <textarea id="worm-notes" name="notes" maxlength="3000" rows="4"></textarea>
-            <p class="worm-hint"><span class="worm-language" lang="id">Nama, lokasi, dan informasi tambahan bersifat opsional. Kiriman disimpan secara privat untuk ditinjau; informasi yang disertakan dapat menjadi bagian dari arsip jika terpilih. Hindari memasukkan alamat pribadi atau informasi sensitif.</span><span class="worm-language" lang="en">Name, location and additional information are optional. Contributions are stored privately for review; supplied information may become part of the archive if selected. Avoid private addresses or sensitive information.</span></p>
-            <label class="worm-permission"><input type="checkbox" name="permission" value="yes" required> <span><span class="worm-language" lang="id">Saya berhak membagikan materi ini dan mengizinkan RM meninjau serta memublikasikannya dalam arsip komunitas jika terpilih.</span><span class="worm-language" lang="en">I have permission to share this material and allow RM to review and publish it in the community archive if selected.</span></span></label>
-            <button class="worm-submit-button" type="submit"><span class="worm-language" lang="id">kirim →</span><span class="worm-language" lang="en">submit →</span></button>
-          </fieldset>
-          <div id="worm-turnstile"></div>
-          <progress id="worm-progress" max="100" value="0" hidden></progress>
-          <p id="worm-status" role="status" aria-live="polite"><span class="worm-language" lang="id">Memeriksa ketersediaan pengiriman…</span><span class="worm-language" lang="en">Checking submission availability…</span></p>
-          <button id="worm-retry" type="button" hidden><span class="worm-language" lang="id">coba lagi</span><span class="worm-language" lang="en">try again</span></button>
-          <noscript><span class="worm-language" lang="id">Aktifkan JavaScript untuk mengirim dokumentasi.</span><span class="worm-language" lang="en">Enable JavaScript to submit documentation.</span></noscript>
-        </form>
-      </section>
+      
     </section>
     <section class="about-panel about-statement" id="about-panel-dw" role="tabpanel" aria-labelledby="about-tab-dw" tabindex="0" hidden>
       <div class="about-language" lang="id">
@@ -310,7 +271,6 @@
     <script src="/js/favicon-cycle.js?v=4"></script>
   <script src="/tentang/background.js?v=1"></script>
   <script src="/tentang/tabs.js?v=1"></script>
-  <script src="/tentang/worm-submissions.js?v=1"></script>
   <script>
     // Keep pending project links on the current biography without resetting its tab or scroll.
     document.querySelectorAll('#about-panel-dw [data-project-placeholder]').forEach(link => {
