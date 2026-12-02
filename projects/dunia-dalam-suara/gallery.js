@@ -118,11 +118,58 @@ function makeItem(block, index) {
   return figure;
 }
 
+function appendEmphasis(target, value) {
+  value.split(/(\*[^*]+\*)/g).forEach(part => {
+    if (part.startsWith('*') && part.endsWith('*')) {
+      const em = document.createElement('em');
+      em.textContent = part.slice(1, -1);
+      target.appendChild(em);
+    } else {
+      target.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
 function makeText(value) {
   const text = document.createElement('div');
-  text.className = 'gallery-text';
-  text.textContent = (value || '').trim();
+  text.className = 'gallery-text dds-article';
+  for (const lang of ['id', 'en']) {
+    const passage = document.createElement('div');
+    passage.className = 'dds-language';
+    passage.lang = lang;
+    for (const paragraph of (value[lang] || '').trim().split(/\n\s*\n/)) {
+      if (!paragraph) continue;
+      const p = document.createElement('p');
+      appendEmphasis(p, paragraph);
+      passage.appendChild(p);
+    }
+    text.appendChild(passage);
+  }
   return text;
+}
+
+function makeSpecs() {
+  const section = document.createElement('section');
+  section.className = 'gallery-text dds-specs';
+  for (const lang of ['id', 'en']) {
+    const block = document.createElement('div');
+    block.className = 'dds-language';
+    block.lang = lang;
+    const heading = document.createElement('h2');
+    heading.textContent = lang === 'en' ? 'Artwork specifications' : 'Spesifikasi karya';
+    block.appendChild(heading);
+    const dl = document.createElement('dl');
+    for (const row of (window.GALLERY_SPECS || [])) {
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = row[lang === 'en' ? 0 : 1];
+      dd.textContent = row[lang === 'en' ? 2 : 3];
+      dl.append(dt, dd);
+    }
+    block.appendChild(dl);
+    section.appendChild(block);
+  }
+  return section;
 }
 
 async function getBlocks() {
@@ -179,19 +226,16 @@ async function render() {
     blocks.forEach((block, index) => {
       const item = block ? makeItem(block, index) : null;
 
-      if (!item) {
+      if (item) {
+        gallery.appendChild(item);
+        count += 1;
+      } else {
         missing.push(BLOCK_IDS[index]);
-        return;
       }
-
-      gallery.appendChild(item);
-
-      if (TEXT_AFTER[index] && TEXT_AFTER[index].trim()) {
-        gallery.appendChild(makeText(TEXT_AFTER[index]));
-      }
-
-      count += 1;
+      if (TEXT_AFTER[index]) gallery.appendChild(makeText(TEXT_AFTER[index]));
     });
+
+    gallery.appendChild(makeSpecs());
 
     if (count === 0) {
       setStatus('Could not connect to Are.na from this browser.');

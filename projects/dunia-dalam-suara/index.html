@@ -120,9 +120,31 @@
       }, true);
     })();
   </script>
+  <style>
+    html:has(body.dunia-dalam-suara-page), body.dunia-dalam-suara-page { background: #44483b; }
+    body.dunia-dalam-suara-page { --white: #eeeae0; --black: #eeeae0; --red: #d7bd8d; color: #eeeae0; }
+    .dunia-dalam-suara-page .primary-nav a:hover,
+    .dunia-dalam-suara-page .primary-nav a:focus-visible,
+    .dunia-dalam-suara-page .wordmark:hover,
+    .dunia-dalam-suara-page .wordmark:focus-visible,
+    .dunia-dalam-suara-page .project-heading:hover,
+    .dunia-dalam-suara-page .language-switch button:hover,
+    .dunia-dalam-suara-page .language-switch button:focus-visible,
+    .dunia-dalam-suara-page .language-switch button.is-active { color: #d7bd8d; }
+    .dunia-dalam-suara-page .gallery-text, .dunia-dalam-suara-page .gallery-status { color: #eeeae0; }
+    .dunia-dalam-suara-page .dds-article, .dunia-dalam-suara-page .dds-specs { white-space: normal; }
+    .dunia-dalam-suara-page .dds-article p { margin: 0 0 1em; }
+    .dunia-dalam-suara-page .dds-article p:last-child { margin-bottom: 0; }
+    html[lang="id"] .dds-language[lang="en"], html[lang="en"] .dds-language[lang="id"] { display: none; }
+    .dunia-dalam-suara-page .dds-specs { border-top: 1px solid rgba(238,234,224,.55); padding-top: 16px; font-size: 12px; line-height: 1.5; }
+    .dunia-dalam-suara-page .dds-specs h2 { font: inherit; letter-spacing: .05em; margin: 0 0 12px; }
+    .dunia-dalam-suara-page .dds-specs dl { display: grid; grid-template-columns: minmax(100px, 27%) minmax(0,1fr); gap: 6px 16px; margin: 0; }
+    .dunia-dalam-suara-page .dds-specs dt, .dunia-dalam-suara-page .dds-specs dd { margin: 0; overflow-wrap: anywhere; }
+    .dunia-dalam-suara-page .dds-specs dt { opacity: .85; }
+  </style>
 </head>
 
-<body class="project-page">
+<body class="project-page dunia-dalam-suara-page">
   <header class="site-header">
 
     <nav class="primary-nav" aria-label="Primary navigation">
@@ -212,8 +234,8 @@
   </div>
 
   <script src="/js/language.js?v=title-saat-adil-v1"></script>
-  <script src="/projects/dunia-dalam-suara/content.js"></script>
-  <script src="/projects/dunia-dalam-suara/gallery.js"></script>
+  <script src="/projects/dunia-dalam-suara/content.js?v=article-v2"></script>
+  <script src="/projects/dunia-dalam-suara/gallery.js?v=article-v2"></script>
     <script src="/js/favicon-cycle.js?v=4"></script>
 </body>
 </html>
