@@ -87,8 +87,8 @@ window.GALLERY_SPECS = [
   [
     "Exhibition history",
     "Riwayat pameran",
-    "Willful Dialects (group show curated by Cynthia Yi Chen), Distillery Gallery × No Call No Show Gallery, Boston",
-    "Willful Dialects (pameran kelompok yang dikuratori oleh Cynthia Yi Chen), Distillery Gallery × No Call No Show Gallery, Boston"
+    "2025 — Willful Dialects (group show curated by Cynthia Yi Chen), Distillery Gallery × No Call No Show Gallery, Boston",
+    "2025 — Willful Dialects (pameran kelompok yang dikuratori oleh Cynthia Yi Chen), Distillery Gallery × No Call No Show Gallery, Boston"
   ],
   [
     "Current location",
