@@ -1720,19 +1720,24 @@ html[lang="id"] .worm-language[lang="en"], html[lang="en"] .worm-language[lang="
   .about-page .worm-submission { max-width: 100%; }
 }
 
-/* Both WORM project pages: legible black navigation and links on archival paper. */
-.worm-community-archives-page .primary-nav a,
-.worm-community-archives-page .wordmark,
-.worm-community-archives-page .wordmark-hover,
-.worm-community-archives-page .language-switch,
-.worm-community-archives-page .language-switch button,
-.worm-community-archives-page .gallery-text,
-.worm-community-archives-page .gallery-status,
-.worm-community-archives-page a { color: #000; }
-.worm-community-archives-page .primary-nav a:hover,
-.worm-community-archives-page .primary-nav a:focus-visible,
-.worm-community-archives-page .language-switch button:hover,
-.worm-community-archives-page .language-switch button:focus-visible,
-.worm-community-archives-page .language-switch button.is-active,
+/* WORM zine only: black navigation and links on archival paper. */
+.worm-zine-page .primary-nav a,
+.worm-zine-page .wordmark,
+.worm-zine-page .wordmark-hover,
+.worm-zine-page .language-switch,
+.worm-zine-page .language-switch button,
+.worm-zine-page .gallery-text,
+.worm-zine-page .gallery-status,
+.worm-zine-page a { color: #000; }
+.worm-zine-page .primary-nav a:hover,
+.worm-zine-page .primary-nav a:focus-visible,
+.worm-zine-page .language-switch button:hover,
+.worm-zine-page .language-switch button:focus-visible,
+.worm-zine-page .language-switch button.is-active,
+.worm-zine-page .project-sibling-links a:hover,
+.worm-zine-page .project-sibling-links a:focus-visible { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Community archive retains its original palette except the related links below the gallery. */
+.worm-community-archives-page .project-sibling-links a,
 .worm-community-archives-page .project-sibling-links a:hover,
-.worm-community-archives-page .project-sibling-links a:focus-visible { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+.worm-community-archives-page .project-sibling-links a:focus-visible { color: #000; }
