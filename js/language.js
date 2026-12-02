@@ -61,7 +61,7 @@ const SITE_COPY = {
     projectPrimaryUChicagoQuadraphonics: 'University of Chicago - Pertunjukan Quadraphonics di Bond Chapel x Jack Herscowitz [2026]',
     projectSecondaryUChicagoQuadraphonics: 'University of Chicago - Quadraphonics show at the Bond Chapel x Jack Herscowitz',
     pageTitleUChicagoQuadraphonics: 'University of Chicago - Pertunjukan Quadraphonics di Bond Chapel x Jack Herscowitz [2026] — Resolusi Mekanika',
-    navAbout: 'TENTANG RESOLUSI MEKANIKA',
+    navAbout: 'TENTANG',
 
     spatialTitle: 'PATUNG / ELEKTRONIKA / INSTALASI / PROYEKSI',
     spatialIntro: 'Patung, elektronika, instalasi, proyeksi, dan karya ruang.',
@@ -145,7 +145,7 @@ const SITE_COPY = {
     projectPrimaryUChicagoQuadraphonics: 'University of Chicago - Quadraphonics show at the Bond Chapel x Jack Herscowitz [2026]',
     projectSecondaryUChicagoQuadraphonics: 'University of Chicago - Pertunjukan Quadraphonics di Bond Chapel x Jack Herscowitz',
     pageTitleUChicagoQuadraphonics: 'University of Chicago - Quadraphonics show at the Bond Chapel x Jack Herscowitz [2026] — Resolusi Mekanika',
-    navAbout: 'ABOUT RESOLUSI MEKANIKA',
+    navAbout: 'ABOUT',
 
     spatialTitle: 'SCULPTURE / ELECTRONICS / INSTALLATION / PROJECTION',
     spatialIntro: 'Sculpture, electronics, installation, projection, and spatial works.',
