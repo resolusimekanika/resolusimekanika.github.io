@@ -45,14 +45,14 @@ window.GALLERY_SPECS = [
   [
     "Development",
     "Pengembangan",
-    "Approximately 3 years",
-    "Kurang lebih 3 tahun"
+    "3 years",
+    "3 tahun"
   ],
   [
     "Dimensions (H × W × D)",
     "Dimensi (T × L × D)",
-    "Approx. 43 × 16 × 16 in (109.2 × 40.6 × 40.6 cm)",
-    "Sekitar 109,2 × 40,6 × 40,6 cm (43 × 16 × 16 inci)"
+    "43 × 16 × 16 in (109.2 × 40.6 × 40.6 cm)",
+    "109,2 × 40,6 × 40,6 cm (43 × 16 × 16 inci)"
   ],
   [
     "Materials",
