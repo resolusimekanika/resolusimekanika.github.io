@@ -1,0 +1,28 @@
+name: Slow Mainan Suara GIFs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/slow-mainan-gifs.yml'
+      - 'scripts/slow-mainan-gifs.py'
+permissions:
+  contents: write
+jobs:
+  retime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/slow-mainan-gifs.py
+      - name: Commit retimed GIFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/mainan-suara/media/*-slow.gif projects/mainan-suara/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Slow all Mainan Suara GIFs by extending frame delays"
+            git push origin HEAD:main
+          fi
