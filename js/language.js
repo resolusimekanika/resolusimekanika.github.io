@@ -73,7 +73,7 @@ const SITE_COPY = {
     liveIntro: 'Pertunjukan, bunyi, Resolusi Mekanika, radio, dan set langsung.',
 
     writingTitle: 'SASTRA / RISET',
-    writingIntro: 'Tulisan, riset, percakapan, catatan, dan dokumentasi.',
+    writingIntro: 'Tulisan, riset, percakapan, dan artikel.',
 
     workshopsTitle: 'LOKAKARYA / DEMO',
     workshopsIntro: 'Lokakarya, zine, edisi, demonstrasi, dan proyek partisipatif.',
@@ -157,7 +157,7 @@ const SITE_COPY = {
     liveIntro: 'Performances, sound, Resolusi Mekanika, radio, and live sets.',
 
     writingTitle: 'WRITING / RESEARCH',
-    writingIntro: 'Writing, research, conversations, notes, and documentation.',
+    writingIntro: 'Writing, research, conversations and articles.',
 
     workshopsTitle: 'WORKSHOPS / EDITIONS',
     workshopsIntro: 'Workshops, zines, editions, demonstrations, and participatory projects.',
