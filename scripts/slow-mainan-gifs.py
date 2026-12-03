@@ -30,7 +30,7 @@ def retime(data):
                 if b[p] != 4 or b[p+5] != 0:
                     raise ValueError("Invalid graphic control extension")
                 old = struct.unpack_from("<H", b, p+2)[0]
-                new = min(65535, max(2, round(old * 1.8)))
+                new = min(65535, max(2, round(old * 1.5)))
                 struct.pack_into("<H", b, p+2, new)
                 changes.append((old, new))
                 p += 6
@@ -54,18 +54,25 @@ html = page.read_text(encoding="utf-8")
 outputs = []
 for name in names:
     source = root / "media" / (name + ".gif")
-    target = root / "media" / (name + "-slower.gif")
+    target = root / "media" / (name + "-medium.gif")
     data, delays = retime(source.read_bytes())
     print(name, len(delays), "frame delays:", sorted(set(delays)), "(centiseconds)")
     outputs.append((target, data))
     for attr in ("src", "href"):
         old = f'{attr}="media/{name}.gif"'
-        new = f'{attr}="media/{name}-slower.gif"'
+        new = f'{attr}="media/{name}-medium.gif"'
         previous = f'{attr}="media/{name}-slow.gif"'
         html = html.replace(previous, new)
+        html = html.replace(f'{attr}="media/{name}-slower.gif"', new)
         if old not in html and new not in html:
             raise RuntimeError(f"Missing page reference: {old}")
         html = html.replace(old, new)
 for target, data in outputs:
     target.write_bytes(data)
 page.write_text(html, encoding="utf-8")
+
+# Activate the homepage rollover only after the new GIF files exist.
+home = Path("index.html")
+text = home.read_text(encoding="utf-8")
+text = text.replace('data-mainan-hover="pending"', 'data-mainan-hover="ready"')
+home.write_text(text, encoding="utf-8")
