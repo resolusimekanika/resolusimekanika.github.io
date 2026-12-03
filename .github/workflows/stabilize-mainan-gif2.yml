@@ -1,0 +1,35 @@
+name: Stabilize original Mainan Suara GIF 2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/stabilize-mainan-gif2.yml'
+      - 'scripts/stabilize-mainan-gif2.py'
+permissions:
+  contents: write
+jobs:
+  stabilize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0 numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - run: python scripts/stabilize-mainan-gif2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gif2-stabilization-preview
+          path: |
+            projects/mainan-suara/media/2-stabilized.gif
+            /tmp/gif2-comparison.jpg
+      - name: Publish stabilized original frames
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/mainan-suara/media/2-stabilized.gif projects/mainan-suara/index.html index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Stabilize original GIF 2 framing and rollover"
+            git push origin HEAD:main
+          fi
