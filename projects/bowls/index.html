@@ -158,7 +158,10 @@ body .site-header .wordmark:focus-visible .wordmark-hover { color: #a60000 !impo
 .bowls-page .bowls-thanks { font-size:12px; line-height:1.5; margin-top:6px; }
 </style>
 <style>
-.bowls-page .bowls-inquiry { font-size:13px; }
+.bowls-page .bowls-inquiry { font-size:13px; margin-top:0; }
+.bowls-page .bowls-banner { margin-bottom:0; }
+.bowls-page .gallery > .bowls-inquiry { margin-top:0; }
+.bowls-page .gallery > .bowls-banner + .bowls-inquiry { margin-top:calc(10px - clamp(58px, 7vw, 110px)); }
 .bowls-page .bowls-inquiry a:hover,.bowls-page .bowls-inquiry a:focus-visible { color:#a60000; font-style:italic; }
 </style>
 </head>
@@ -248,7 +251,9 @@ body .site-header .wordmark:focus-visible .wordmark-hover { color: #a60000 !impo
     <figure class="gallery-item" data-contact-number="60" data-arena-block="53775592"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775592/original_9ac23f6f4f52f264b04ace4f62e00d75.jpg?bc=0" aria-label="Bowls — 22 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775592/original_9ac23f6f4f52f264b04ace4f62e00d75.jpg?bc=0" alt="Bowls — DSC07926.jpg" loading="lazy" decoding="async"></a></figure>
     <figure class="gallery-item" data-contact-number="25" data-arena-block="53775532"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775532/original_0937b3c3e752861a7acc0f872eee16b4.jpg?bc=0" aria-label="Bowls — 23 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775532/original_0937b3c3e752861a7acc0f872eee16b4.jpg?bc=0" alt="Bowls — DSC07882.jpg" loading="lazy" decoding="async"></a></figure>
     <figure class="gallery-item" data-contact-number="26" data-arena-block="53775533"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775533/original_bb28929958d10a6f05ebc76a84f0fd08.jpg?bc=0" aria-label="Bowls — 24 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775533/original_bb28929958d10a6f05ebc76a84f0fd08.jpg?bc=0" alt="Bowls — DSC07883.jpg" loading="lazy" decoding="async"></a></figure>
-        <section class="gallery-item gallery-text bowls-context bowls-inquiry" aria-label="Commission inquiries">
+        
+    <figure class="gallery-item bowls-banner" data-contact-number="35" data-arena-block="53775566"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775566/original_4eb0661bb84d70d72beadc3a487ab5a5.jpg?bc=0" aria-label="Bowls — 25 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775566/original_4eb0661bb84d70d72beadc3a487ab5a5.jpg?bc=0" alt="Bowls — DSC07895.jpg" loading="lazy" decoding="async"></a></figure>
+    <section class="gallery-item gallery-text bowls-context bowls-inquiry" aria-label="Commission inquiries">
       <div class="bowls-label" lang="en"><p>For custom woodturning commissions, browse the <a href="/projects/bowls/commissions/">complete photographic reference (70 photographs)</a> and contact <a href="mailto:mechanicalresolution@gmail.com?subject=Mangkuk%20%2F%20Bowls%20%E2%80%94%20Commission%20inquiry">mechanicalresolution@gmail.com</a>.</p></div>
       <div class="bowls-label" lang="id"><p>Untuk pemesanan karya bubut kayu, lihat <a href="/projects/bowls/commissions/">referensi foto lengkap (70 foto)</a> dan hubungi <a href="mailto:mechanicalresolution@gmail.com?subject=Mangkuk%20%2F%20Bowls%20%E2%80%94%20Commission%20inquiry">mechanicalresolution@gmail.com</a>.</p></div>
     <div class="bowls-thanks" aria-label="Acknowledgements">
@@ -256,7 +261,6 @@ body .site-header .wordmark:focus-visible .wordmark-hover { color: #a60000 !impo
       <div class="bowls-label" lang="id"><p>Terima kasih khusus kepada Bishal Manandhar, Nuridtzy Coronel, Kristin Siegl, Luis Rodriguez, dan Sayeda Misa Sourour.</p></div>
     </div>
     </section>
-    <figure class="gallery-item bowls-banner" data-contact-number="35" data-arena-block="53775566"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775566/original_4eb0661bb84d70d72beadc3a487ab5a5.jpg?bc=0" aria-label="Bowls — 25 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775566/original_4eb0661bb84d70d72beadc3a487ab5a5.jpg?bc=0" alt="Bowls — DSC07895.jpg" loading="lazy" decoding="async"></a></figure>
   </main>
   <dialog id="bowls-lightbox" aria-label="Image viewer"><button class="bowls-close" type="button" aria-label="Close">×</button><button class="bowls-prev" type="button" aria-label="Previous image">‹</button><img alt=""><button class="bowls-next" type="button" aria-label="Next image">›</button><span id="bowls-count" aria-live="polite"></span></dialog>
   <div class="site-footer-group">
