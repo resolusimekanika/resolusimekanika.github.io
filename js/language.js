@@ -11,7 +11,7 @@ const SITE_COPY = {
     navLive: 'SUARA / PERFORMANS',
     navWriting: 'SASTRA / RISET',
     navWorkshops: 'LOKAKARYA / DEMO',
-    navArchive: 'ARSIP / KOLABORASI',
+    navArchive: 'FILM / ANIMASI',
     categoryAnimation: 'ANIMASI',
     categoryArchive: 'ARSIP',
     categoryPublication: 'PUBLIKASI',
@@ -78,8 +78,8 @@ const SITE_COPY = {
     workshopsTitle: 'LOKAKARYA / DEMO',
     workshopsIntro: 'Lokakarya, zine, edisi, demonstrasi, dan proyek partisipatif.',
 
-    archiveTitle: 'ARSIP / KOLABORASI',
-    archiveIntro: 'Kolaborasi, animasi, band, artikel, dan dokumentasi eksternal.',
+    archiveTitle: 'FILM / ANIMASI',
+    archiveIntro: 'Karya animasi, desain suara, dan karya film.',
 
     aboutTitle: 'RESOLUSI MEKANIKA',
     aboutIntro: '',
@@ -95,7 +95,7 @@ const SITE_COPY = {
     navLive: 'SOUND / PERFORMANCE',
     navWriting: 'WRITING / RESEARCH',
     navWorkshops: 'WORKSHOPS / EDITIONS',
-    navArchive: 'ARCHIVE / COLLABORATIONS',
+    navArchive: 'FILM / ANIMATIONS',
     categoryAnimation: 'ANIMATION',
     categoryArchive: 'ARCHIVE',
     categoryPublication: 'ZINE',
@@ -162,8 +162,8 @@ const SITE_COPY = {
     workshopsTitle: 'WORKSHOPS / EDITIONS',
     workshopsIntro: 'Workshops, zines, editions, demonstrations, and participatory projects.',
 
-    archiveTitle: 'ARCHIVE / COLLABORATIONS',
-    archiveIntro: 'Collaborations, animation, bands, articles, and external documentation.',
+    archiveTitle: 'FILM / ANIMATIONS',
+    archiveIntro: 'Animation works, sound design, and film works',
 
     aboutTitle: 'RESOLUSI MEKANIKA',
     aboutIntro: '',
