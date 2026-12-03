@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico?v=favicon-v4" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-black.png?v=favicon-v4">
+<title>Mainan Suara [2025] — Resolusi Mekanika</title>
+  <link rel="stylesheet" href="/css/site.css?v=project-bottom-meta-v1">
+  <!-- Chrome-only cursor fallback: inline + data URI so there is no cache or load race -->
+  <style id="chrome-custom-cursor-style">
+    #chrome-custom-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 2147483647;
+      display: none;
+      width: 32px;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      image-rendering: pixelated;
+      transform: translate3d(-100px,-100px,0);
+      will-change: transform;
+    }
+
+    #chrome-custom-cursor.is-link {
+      width: 21px;
+    }
+
+    @media (min-width: 821px) {
+      html.chrome-custom-cursor-active,
+      html.chrome-custom-cursor-active body,
+      html.chrome-custom-cursor-active body *,
+      html.chrome-custom-cursor-active body *::before,
+      html.chrome-custom-cursor-active body *::after {
+        cursor: none !important;
+      }
+
+      html.chrome-custom-cursor-active #chrome-custom-cursor {
+        display: block !important;
+      }
+    }
+  </style>  <script id="chrome-custom-cursor-script">
+    (() => {
+      const ua = navigator.userAgent || '';
+      const isDesktopChrome = /Chrome\/\d+/.test(ua) && !/Edg\/|OPR\//.test(ua);
+      if (!isDesktopChrome) return;
+
+      const MOBILE_MAX = 820;
+      const DEFAULT_CURSOR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAdCAYAAADLnm6HAAAA1ElEQVR4nM1W0RLDIAhLdv3/X85eZo96uApjVR6VQpoYlAAEAJKIgiCp0Z7X41XR9JcgPgwAeRb6v/bqjHJOAJJAMgTEo/vbt17+cgkuACQ1JoYH6a8ALBCSegLIXhLYeEqOiwuGSUF3DGq4NlwuwRQDZzIZZuFuVoQANBB9kdnmW94FYQDV7kgzUDWslksQPoRukYQ7WhzRRsH8/V0wZMD4/bKe8X+/fjuIrKYk1e9lgewvQcWtZ2OKJUy8io12dq0E6HoJqujOBiMT0J7qKuDLJXgDFQmjExjSuXkAAAAASUVORK5CYII=';
+      const LINK_CURSOR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAgCAYAAAD9oDOIAAABZElEQVR4nM1Vu22FQBCctV9C8CScEdIBEoj8mricBqjAAXTgFghJkNzBQQF04IAOniMTWesAeH7g4w+SR7oAOEa7szu7kFLmAJiZcdR5wgm4kxIRe553O5RUKQXf900i4sNIhRCwLGsvX4OHQt0BgF3XvR1aqEcptsihJd0rxWXsQxAEEEIAaDoDAJiZdpHatg3btldF2GFR83cFWKrvKkcppdAVb8ooq0g7jedwrveXotM3yzIzz3OtFKPVn8NUd/yP9IfQTjfdQNkKtIPolPRXF4po2v51XT8fHqlhGN+jpHEcg4hGI3Nd95OZaXjKsnzRpk9EcBznKwzD1/b5DWgaXykFAEjT1CQi1o7DJesEAA/vRFHUvfuzTnqRJkmCJEkgpSyu1+vHnH5j6JFWVYWiKMDMYishgN/0sWCDQmMS3X8Xy7LepZQAgD0p9zAV2dZIqb28GMM9pWup1TaVUhZzd34AJwLhalgTBpwAAAAASUVORK5CYII=';
+      const root = document.documentElement;
+
+      const cursor = document.createElement('img');
+      cursor.id = 'chrome-custom-cursor';
+      cursor.src = DEFAULT_CURSOR;
+      cursor.alt = '';
+      cursor.draggable = false;
+      cursor.setAttribute('aria-hidden', 'true');
+      root.appendChild(cursor);
+
+      let linkMode = false;
+
+      function isDesktop() {
+        return window.innerWidth > MOBILE_MAX;
+      }
+
+      function targetIsLink(target) {
+        return target instanceof Element && !!target.closest('a[href], [role="link"]');
+      }
+
+      function setMode(nextLinkMode) {
+        if (nextLinkMode === linkMode) return;
+        linkMode = nextLinkMode;
+        cursor.src = linkMode ? LINK_CURSOR : DEFAULT_CURSOR;
+        cursor.classList.toggle('is-link', linkMode);
+      }
+
+      function update(x, y, target) {
+        if (!isDesktop()) {
+          root.classList.remove('chrome-custom-cursor-active');
+          return;
+        }
+
+        root.classList.add('chrome-custom-cursor-active');
+        setMode(targetIsLink(target));
+        cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      }
+
+      if (isDesktop()) {
+        root.classList.add('chrome-custom-cursor-active');
+      }
+
+      document.addEventListener('mousemove', event => {
+        update(event.clientX, event.clientY, event.target);
+      }, { capture: true, passive: true });
+
+      document.addEventListener('pointermove', event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        update(event.clientX, event.clientY, event.target);
+      }, { capture: true, passive: true });
+
+      document.addEventListener('mouseover', event => {
+        if (!isDesktop()) return;
+        setMode(targetIsLink(event.target));
+      }, { capture: true, passive: true });
+
+      window.addEventListener('resize', () => {
+        root.classList.toggle('chrome-custom-cursor-active', isDesktop());
+      }, { passive: true });
+
+      window.addEventListener('blur', () => {
+        cursor.style.transform = 'translate3d(-100px,-100px,0)';
+      });
+
+      document.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate3d(-100px,-100px,0)';
+      }, true);
+    })();
+  </script>
+  <style>
+html:has(body.mainan-suara-page), body.mainan-suara-page { background:#e2d5c1; }
+.mainan-suara-page { color:#000; --white:#000; --black:#000; --red:#000; }
+.mainan-suara-page .gallery-text { color:#000; white-space:normal; }
+.mainan-suara-page .mainan-article p { margin:0 0 1em; }
+.mainan-suara-page .mainan-article p:last-child { margin-bottom:0; }
+html[lang="en"] .mainan-language[lang="id"], html[lang="id"] .mainan-language[lang="en"] { display:none; }
+.mainan-specs { border-top:1px solid #000; padding-top:16px; font-size:12px; line-height:1.5; }
+.mainan-specs h2 { font:inherit; letter-spacing:.05em; margin:0 0 12px; }
+.mainan-specs dl { display:grid; grid-template-columns:minmax(96px,27%) minmax(0,1fr); gap:6px 16px; margin:0; }
+.mainan-specs dt,.mainan-specs dd { margin:0; overflow-wrap:anywhere; }
+.mainan-suara-page .language-switch button.is-active { text-decoration:underline; text-underline-offset:3px; }
+#mainan-lightbox { position:fixed; inset:0; box-sizing:border-box; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:44px; border:0; background:#101010; color:#fff; }
+#mainan-lightbox[open] { display:flex; align-items:center; justify-content:center; }
+#mainan-lightbox::backdrop { background:#101010; }
+#mainan-lightbox img { max-width:100%; max-height:100%; object-fit:contain; }
+#mainan-lightbox button { position:absolute; color:#fff; background:#222; border:0; padding:8px 12px; font:28px/1 Arial,sans-serif; z-index:2; }
+#mainan-lightbox .mainan-close { top:8px; right:8px; }
+#mainan-lightbox .mainan-prev { left:8px; top:50%; }
+#mainan-lightbox .mainan-next { right:8px; top:50%; }
+</style>
+</head>
+
+<body class="project-page mainan-suara-page">
+  <header class="site-header">
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="/" data-i18n="navWork" aria-current="page">KARYA</a>
+      <a href="/patung-elektronika-instalasi-proyeksi/" data-i18n="navSpatial">PATUNG / ELEKTRONIKA / INSTALASI / PROYEKSI</a>
+            <a href="/kanvas-gestur/" data-i18n="navCanvas">KANVAS / GESTUR</a>
+<a href="/live-suara/" data-i18n="navLive">SUARA / PERFORMANS</a>
+      <a href="/sastra-riset/" data-i18n="navWriting">SASTRA / RISET</a>
+      <a href="/lokakarya-demo/" data-i18n="navWorkshops">LOKAKARYA / DEMO</a>
+      <a href="/arsip-kolaborasi/" data-i18n="navArchive">ARSIP / KOLABORASI</a>
+      <a href="/tentang/" data-i18n="navAbout">TENTANG</a>
+    </nav>
+
+    <a class="wordmark" href="/" aria-label="Resolusi Mekanika home">
+      <span class="wordmark-normal">
+        <span>Resolusi</span>
+        <span>Mekanika</span>
+      </span>
+      <span class="wordmark-hover" aria-hidden="true">
+        <span>Mechanical</span>
+        <span>Resolution</span>
+      </span>
+    </a>
+
+    <div class="language-switch" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="id" aria-pressed="true">BAHASA</button>
+    </div>
+  </header>
+
+  <section class="project-intro">
+    <h1 class="project-heading">Mainan Suara [2025]</h1>
+    <p class="project-tags"><span class="mainan-language" lang="id">Sound Toy</span><span class="mainan-language" lang="en">Sound Toy</span></p>
+  </section>
+
+    <main id="gallery" class="gallery" aria-label="Mainan Suara documentation">
+    <figure class="gallery-item mainan-hero"><a class="gallery-link" href="media/hero-360.gif" aria-label="Open Mainan Suara image 1"><img class="gallery-image" src="media/hero-360.gif" alt="Mainan Suara — looping profile views" fetchpriority="high" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/close-up.jpg" aria-label="Open Mainan Suara image 2"><img class="gallery-image" src="media/close-up.jpg" alt="Mainan Suara — close-up" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/top-view.jpg" aria-label="Open Mainan Suara image 3"><img class="gallery-image" src="media/top-view.jpg" alt="Mainan Suara — top view" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/1.gif" aria-label="Open Mainan Suara image 4"><img class="gallery-image" src="media/1.gif" alt="Mainan Suara — documentation 3" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/2.gif" aria-label="Open Mainan Suara image 5"><img class="gallery-image" src="media/2.gif" alt="Mainan Suara — documentation 4" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/3.gif" aria-label="Open Mainan Suara image 6"><img class="gallery-image" src="media/3.gif" alt="Mainan Suara — documentation 5" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/001-53765932.jpg" aria-label="Open Mainan Suara image 7"><img class="gallery-image" src="media/gallery/001-53765932.jpg" alt="Mainan Suara — documentation 6" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/002-53765933.jpg" aria-label="Open Mainan Suara image 8"><img class="gallery-image" src="media/gallery/002-53765933.jpg" alt="Mainan Suara — documentation 7" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/003-53765934.jpg" aria-label="Open Mainan Suara image 9"><img class="gallery-image" src="media/gallery/003-53765934.jpg" alt="Mainan Suara — documentation 8" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/004-53765935.jpg" aria-label="Open Mainan Suara image 10"><img class="gallery-image" src="media/gallery/004-53765935.jpg" alt="Mainan Suara — documentation 9" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/005-53765936.jpg" aria-label="Open Mainan Suara image 11"><img class="gallery-image" src="media/gallery/005-53765936.jpg" alt="Mainan Suara — documentation 10" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/006-53765937.jpg" aria-label="Open Mainan Suara image 12"><img class="gallery-image" src="media/gallery/006-53765937.jpg" alt="Mainan Suara — documentation 11" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/007-53765939.jpg" aria-label="Open Mainan Suara image 13"><img class="gallery-image" src="media/gallery/007-53765939.jpg" alt="Mainan Suara — documentation 12" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/008-53765940.jpg" aria-label="Open Mainan Suara image 14"><img class="gallery-image" src="media/gallery/008-53765940.jpg" alt="Mainan Suara — documentation 13" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/009-53765941.jpg" aria-label="Open Mainan Suara image 15"><img class="gallery-image" src="media/gallery/009-53765941.jpg" alt="Mainan Suara — documentation 14" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/010-53765943.jpg" aria-label="Open Mainan Suara image 16"><img class="gallery-image" src="media/gallery/010-53765943.jpg" alt="Mainan Suara — documentation 15" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/011-53765945.jpg" aria-label="Open Mainan Suara image 17"><img class="gallery-image" src="media/gallery/011-53765945.jpg" alt="Mainan Suara — documentation 16" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/012-53765944.jpg" aria-label="Open Mainan Suara image 18"><img class="gallery-image" src="media/gallery/012-53765944.jpg" alt="Mainan Suara — documentation 17" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item"><a class="gallery-link" href="media/gallery/013-53765946.jpg" aria-label="Open Mainan Suara image 19"><img class="gallery-image" src="media/gallery/013-53765946.jpg" alt="Mainan Suara — documentation 18" loading="lazy" decoding="async"></a></figure>
+    <section class="gallery-text mainan-article">
+      <div class="mainan-language" lang="id"><p><em>Mainan Suara</em> adalah sebuah pengubah suara hasil rekonstruksi, hasil pengutak-atikan mainan anak-anak yang ditempatkan dalam badan kayu dengan bagian dalam dan kabel-kabel yang dibiarkan terlihat. Rekonstruksi ini mempertahankan sifat bermain dari objek aslinya sekaligus menonjolkan rangkaian internal dan fungsi yang telah dimodifikasi.</p><p>Karya ini mengakomodasi sistem masukan tiga arah: mikrofon slinky tertanam, masukan aux 1/8&quot;, dan masukan jack stereo 1/4&quot;, yang dipilih melalui rotary potentiometer. Keluaran suaranya diarahkan ke monitor speaker internal maupun ke jack keluaran 1/4&quot; untuk sistem suara eksternal.</p><p>Pengubah suaranya menyediakan lima modulasi bawaan, beserta tombol volume naik/turun dan delay naik/turun. Ditenagai baterai portabel 3,3V dengan pengisian ulang USB-C, <em>Mainan Suara</em> merangkul fungsinya yang mandiri sebagai objek bermain, sambil tetap dapat beroperasi sebagai instrumen performans langsung yang terintegrasi.</p></div>
+      <div class="mainan-language" lang="en"><p><em>Mainan Suara</em> (Sound Toy) is a reconstructed voice changer, hacked from a children’s toy and housed in a see-through wooden body with exposed wires. Its reconstruction maintains the playful qualities of the original object while foregrounding its internal circuitry and modified functionality.</p><p>The work accommodates a three-way input system: an embedded slinky microphone, a 1/8&quot; auxiliary input, and a 1/4&quot; stereo jack input, selected through a rotary potentiometer. Its sound is routed to a built-in monitor speaker or to a 1/4&quot; output for external sound systems.</p><p>The voice changer provides five preset modulations, along with volume up/down and delay up/down controls. Powered by a portable 3.3V battery with USB-C rechargeability, <em>Mainan Suara</em> embraces its independent function as a playful toy while remaining capable of operating as an integrated live performance instrument.</p></div>
+    </section>
+    <section class="gallery-text mainan-specs">
+      <div class="mainan-language" lang="id"><h2>Spesifikasi karya</h2><dl><dt>Seniman</dt><dd>D. Wibowo</dd><dt>Judul</dt><dd>Mainan Suara</dd><dt>Tahun</dt><dd>2025</dd><dt>Medium</dt><dd>Elektronika, pengubah suara mainan anak-anak</dd><dt>Dimensi</dt><dd>20 cm × 10 cm × 10 cm</dd><dt>Masukan</dt><dd>Mikrofon slinky tertanam; masukan aux 1/8″; masukan jack stereo 1/4″</dd><dt>Pemilih masukan</dt><dd>Rotary potentiometer</dd><dt>Keluaran</dt><dd>Monitor speaker internal; jack 1/4″ untuk sistem suara eksternal</dd><dt>Fungsi</dt><dd>5 modulasi bawaan; volume naik/turun; delay naik/turun</dd><dt>Daya</dt><dd>Baterai portabel 3,3V isi ulang; pengisian USB-C</dd><dt>Riwayat pameran</dt><dd>2026 — <em>Phototaxis</em>, Festival Seni Asia Pasifik Amerika Tahunan ke-4. Dikuratori oleh Ian Kang dan Yun Lee. 1 Mei–6 Juni 2026. Storefront Gallery, Oh Art Foundation, 3314 S Morgan St., Chicago.</dd></dl></div>
+      <div class="mainan-language" lang="en"><h2>Artwork specifications</h2><dl><dt>Artist</dt><dd>D. Wibowo</dd><dt>Title</dt><dd>Mainan Suara</dd><dt>Year</dt><dd>2025</dd><dt>Medium</dt><dd>Electronics, children’s voice changer</dd><dt>Dimensions</dt><dd>20 cm × 10 cm × 10 cm</dd><dt>Inputs</dt><dd>Embedded slinky microphone; 1/8″ aux input; 1/4″ stereo jack input</dd><dt>Input switching</dt><dd>Rotary potentiometer</dd><dt>Outputs</dt><dd>Built-in monitor speaker; 1/4″ jack for external sound systems</dd><dt>Functions</dt><dd>5 preset modulations; volume up/down; delay up/down</dd><dt>Power</dt><dd>Portable 3.3V rechargeable battery; USB-C charging</dd><dt>Exhibition history</dt><dd>2026 — <em>Phototaxis</em>, 4th Annual Asian Pacific American Festival of the Arts. Curated by Ian Kang and Yun Lee. May 1–June 6, 2026. Storefront Gallery, Oh Art Foundation, 3314 S Morgan St., Chicago.</dd></dl></div>
+    </section>
+  </main>
+  <dialog id="mainan-lightbox" aria-label="Image viewer"><button class="mainan-close" type="button" aria-label="Close">×</button><button class="mainan-prev" type="button" aria-label="Previous image">‹</button><img alt=""><button class="mainan-next" type="button" aria-label="Next image">›</button></dialog>
+
+
+    
+
+    <div class="site-footer-group">
+    <p class="project-bottom-meta"><span class="mainan-language" lang="id">ELEKTRONIKA</span><span class="mainan-language" lang="en">ELECTRONICS</span> / 2025</p>
+    <nav class="year-timeline" aria-label="Project timeline by year">
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span data-i18n="titleArsipTerbagi">Arsip Terbagi</span>
+          <span>Dangdut Stereo — Petikan Sumatra</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2026/">2026</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Post-Acoustic Instrumentology: Dunia Dalam Suara</span>
+          <span data-i18n="titleProyeksiGerilya">Saat Adil Binasa, Setia Kekal Derita</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2025/">2025</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Jamu Keliling</span>
+          <span>Dangdut Stereo — Asian Improv aRTs Midwest</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2024/">2024</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span data-i18n="titleSuratJakarta">Surat Cinta Untuk Jakarta (Nota-nota Kolektif dari 2023-2026)</span>
+          <span>Erat</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2023/">2023</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Rendang of Death</span>
+          <span>(VR) vj:play extended.asia</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2020/">2020</a>
+      </div>
+    </nav>
+    <footer class="site-footer">
+    <a href="mailto:mechanicalresolution@gmail.com">mechanicalresolution@gmail.com</a>
+  </footer>
+  </div>
+
+  <script src="/js/language.js?v=about-menu-v3"></script>
+    <script src="/js/favicon-cycle.js?v=4"></script>
+<script src="/projects/mainan-suara/gallery.js?v=1"></script>
+</body>
+</html>
