@@ -152,6 +152,13 @@ html[lang="en"] .carry-language[lang="id"],html[lang="id"] .carry-language[lang=
 
 #heavy-shell :focus-visible { outline:1px solid currentColor; outline-offset:3px; }
 </style>
+<style>
+/* Reverse only the Tape Splicing thumbnail colors, retaining type and captions. */
+.project-card.tape-splicing-card .text-thumbnail { background:var(--red); }
+.project-card.tape-splicing-card .text-thumbnail-copy { color:var(--black); }
+.project-card.tape-splicing-card:is(:hover,:focus-visible,:focus-within) .text-thumbnail { background:var(--black); }
+.project-card.tape-splicing-card:is(:hover,:focus-visible,:focus-within) .text-thumbnail-copy { color:var(--red); }
+</style>
 </head>
 
 <body id="top" class="home">
@@ -476,7 +483,7 @@ html[lang="en"] .carry-language[lang="id"],html[lang="id"] .carry-language[lang=
         <div class="project-meta"><span class="project-title">Heavy Shell TV — Episode 39: Mechanical Resolution</span><span class="project-year">2026</span></div>
       </a>
     
-      <a class="project-card" href="https://docs.google.com/document/d/10Rr8KiNfV7famlQTcnn0p29tslMx4X5L_ep5tEhAO_Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+      <a class="project-card tape-splicing-card" href="https://docs.google.com/document/d/10Rr8KiNfV7famlQTcnn0p29tslMx4X5L_ep5tEhAO_Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
         <div class="project-image-wrap text-thumbnail">
           <div class="text-thumbnail-copy">TAPE SPLICING:<br>EXQUISITE CORPSE</div>
         </div>
