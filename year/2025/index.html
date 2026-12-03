@@ -169,6 +169,12 @@ html[lang="en"] .carry-language[lang="id"],html[lang="id"] .carry-language[lang=
 @media(max-width:600px) { #carry-on { width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; } .carry-spread { grid-template-columns:1fr; } #carry-full { padding:48px 36px; } }
 </style>
 <style>html[lang="en"] .bowls-label[lang="id"],html[lang="id"] .bowls-label[lang="en"] { display:none; }</style>
+<style>
+.bowls-thumb-card .project-image-wrap { position:relative; }
+.bowls-thumb-card .bowls-thumb-motion { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:4; opacity:0; pointer-events:none; }
+.bowls-thumb-card:is(:hover,:focus-visible) .bowls-thumb-motion.is-ready { opacity:1; }
+@media(prefers-reduced-motion:reduce) { .bowls-thumb-card:is(:hover,:focus-visible) .bowls-thumb-motion.is-ready { opacity:0; } }
+</style>
 </head>
 
 <body class="index-page year-page">
@@ -207,9 +213,10 @@ html[lang="en"] .carry-language[lang="id"],html[lang="id"] .carry-language[lang=
     <h1 class="section-heading">2025</h1>
 
     <div class="section-grid" aria-label="Works from 2025">
-      <a class="project-card" href="/projects/bowls/">
+      <a class="project-card bowls-thumb-card" href="/projects/bowls/">
         <div class="project-image-wrap">
-          <img class="project-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775579/original_6fb3a9ff51bf4a8c6fa1415b7a8cc97e.jpg?bc=0" alt="Bowls [2025–2026]" loading="lazy">
+          <img class="project-image bowls-thumb-still" src="https://d2w9rnfcy7mm78.cloudfront.net/53775532/original_0937b3c3e752861a7acc0f872eee16b4.jpg?bc=0" alt="Bowls [2025–2026]" loading="lazy">
+          <img class="bowls-thumb-motion" src="/projects/bowls/media/thumb-hover.gif?v=1" alt="" aria-hidden="true" decoding="async" onload="this.classList.add('is-ready')">
           <div class="project-fallback" aria-hidden="true">BOWLS</div>
         </div>
         <div class="project-meta"><span class="project-title"><span class="bowls-label" lang="id">Mangkuk</span><span class="bowls-label" lang="en">Bowls</span></span><span class="project-year">2025–26</span></div>

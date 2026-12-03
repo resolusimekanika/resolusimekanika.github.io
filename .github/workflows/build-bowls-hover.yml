@@ -1,0 +1,29 @@
+name: Build Bowls hover GIF
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-bowls-hover.yml'
+      - 'scripts/build-bowls-hover.py'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python scripts/build-bowls-hover.py
+      - name: Publish GIF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/bowls/media/thumb-hover.gif
+          if ! git diff --cached --quiet; then
+            git commit -m "Build Bowls two-frame rollover GIF from original photographs"
+            git push origin HEAD:main
+          fi
