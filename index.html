@@ -129,6 +129,29 @@
 .project-card[href="/projects/mainan-suara/"]:focus-visible .mainan-thumb-motion { opacity:1; }
 </style>
 <link rel="stylesheet" href="/css/minimal-scrollbar.css?v=1">
+<style>
+.carry-modal-header { display:flex; justify-content:space-between; align-items:start; gap:24px; margin-bottom:24px; }
+.carry-modal-header h2 { font:normal 22px/1.2 Arial,sans-serif; margin:0; }
+.carry-modal-header p { margin:8px 0 0; font-size:13px; }
+.carry-close { border:0; background:none; color:inherit; font:26px/1 Arial,sans-serif; padding:4px 10px; cursor:pointer; }
+html[lang="en"] .carry-language[lang="id"],html[lang="id"] .carry-language[lang="en"] { display:none; }
+
+#heavy-shell { width:min(900px,calc(100vw - 48px)); max-width:none; max-height:calc(100dvh - 48px); border:0; padding:clamp(20px,4vw,42px); background:#fff; color:#000; overflow:auto; }
+#heavy-shell::backdrop { background:rgba(0,0,0,.68); }
+.heavy-video { width:100%; aspect-ratio:16/9; border:0; display:block; background:#000; }
+.heavy-copy { font-size:14px; line-height:1.5; margin-top:24px; }
+.heavy-copy p { margin:0 0 14px; }
+.heavy-copy a { color:#a60000; text-decoration:underline; text-underline-offset:3px; }
+.heavy-copy a:hover,.heavy-copy a:focus-visible { color:#000; font-style:italic; }
+.heavy-copy .heavy-primary { font-size:16px; }
+@media(max-width:600px) { #heavy-shell { width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; } }
+
+
+#heavy-shell-trigger .project-image { filter:grayscale(1) brightness(1.4) contrast(1.03); }
+#heavy-shell-trigger:hover .project-image, #heavy-shell-trigger:focus-visible .project-image { filter:none; }
+
+#heavy-shell :focus-visible { outline:1px solid currentColor; outline-offset:3px; }
+</style>
 </head>
 
 <body id="top" class="home">
@@ -444,6 +467,14 @@
         </div>
       </a>
     
+    
+      <a class="project-card" href="#heavy-shell" id="heavy-shell-trigger" aria-haspopup="dialog">
+        <div class="project-image-wrap">
+          <img class="project-image" src="https://i.ytimg.com/vi/LErew0GsxVk/hqdefault.jpg" alt="Heavy Shell TV — Episode 39: Mechanical Resolution" loading="lazy">
+          <div class="project-fallback" aria-hidden="true">HEAVY SHELL TV — MECHANICAL RESOLUTION</div>
+        </div>
+        <div class="project-meta"><span class="project-title">Heavy Shell TV — Episode 39: Mechanical Resolution</span><span class="project-year">2026</span></div>
+      </a>
     </div>
 
 
@@ -498,5 +529,28 @@
   <script src="/js/arena.js"></script>
   <script src="/js/thumb-cycle.js"></script>
     <script src="/js/favicon-cycle.js?v=4"></script>
+<dialog id="heavy-shell" aria-labelledby="heavy-shell-title">
+  <header class="carry-modal-header"><div><h2 id="heavy-shell-title">Heavy Shell TV — Episode 39: Mechanical Resolution [2026]</h2><p>Ravinda D. Wibowo × Syd Ross</p></div><button class="carry-close" type="button" aria-label="Close">×</button></header>
+  <iframe class="heavy-video" title="Heavy Shell TV — Mechanical Resolution" data-src="https://www.youtube-nocookie.com/embed/LErew0GsxVk" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <section class="heavy-copy">
+    <div class="carry-language" lang="en">
+      <p>Ravinda D. Wibowo appeared on Heavy Shell TV in Episode 39, <em>Mechanical Resolution</em> (October 2026). Working under Resolusi Mekanika and as a member of veryveryvery, Wibowo's practice spans glitch art, sound art, audiovisual performance and datamoshing. Heavy Shell TV is also broadcast on CAN TV19 in Chicago.</p>
+      <p>Wibowo and Syd Ross previously collaborated on Resolusi Mekanika's <em>Dangdut Stereo</em> project at <a href="https://youtu.be/d8t7f-yuUxk?si=kJt3M8hFJDHFRdHC" target="_blank" rel="noopener noreferrer">Asian Improv aRTs Midwest [2024]</a>.</p>
+      <p>Background music in this episode is taken from Resolusi Mekanika's release <a href="https://youtu.be/mseXESX5NwA?si=tUrt6J3If_7T75--" target="_blank" rel="noopener noreferrer"><em>Surat Cinta Untuk Jakarta (Nota-nota Kolektif dari 2023-2026)</em></a>.</p>
+      <p>Resolusi Mekanika was also featured in an <a href="https://youtu.be/M3B0mgqJehM?si=fGAb8vtOfA28WRPr" target="_blank" rel="noopener noreferrer">earlier episode of Heavy Shell TV</a>.</p>
+      <p><a class="heavy-primary" href="https://www.heavyshell.tv/posts/mechanical-heavy-171730678" target="_blank" rel="noopener noreferrer">Heavy Shell TV — Mechanical Resolution</a></p>
+      <p><a href="https://www.youtube.com/watch?v=LErew0GsxVk&amp;list=PLJQTzJIaJFhk&amp;index=5" target="_blank" rel="noopener noreferrer">Watch on YouTube</a> / <a href="https://m.youtube.com/playlist?list=PLJQTzJIaJFhk" target="_blank" rel="noopener noreferrer">Season 3 playlist</a></p>
+    </div>
+    <div class="carry-language" lang="id">
+      <p>Ravinda D. Wibowo tampil dalam episode ke-39 Heavy Shell TV, <em>Mechanical Resolution</em> (Oktober 2026). Berkarya melalui Resolusi Mekanika dan sebagai anggota veryveryvery, praktik Wibowo meliputi glitch art, seni bunyi, performans audiovisual, dan datamoshing. Heavy Shell TV juga disiarkan melalui CAN TV19 di Chicago.</p>
+      <p>Wibowo dan Syd Ross sebelumnya berkolaborasi dalam proyek <em>Dangdut Stereo</em> dari Resolusi Mekanika di <a href="https://youtu.be/d8t7f-yuUxk?si=kJt3M8hFJDHFRdHC" target="_blank" rel="noopener noreferrer">Asian Improv aRTs Midwest [2024]</a>.</p>
+      <p>Musik latar dalam episode ini berasal dari rilisan Resolusi Mekanika, <a href="https://youtu.be/mseXESX5NwA?si=tUrt6J3If_7T75--" target="_blank" rel="noopener noreferrer"><em>Surat Cinta Untuk Jakarta (Nota-nota Kolektif dari 2023-2026)</em></a>.</p>
+      <p>Resolusi Mekanika juga pernah ditampilkan dalam <a href="https://youtu.be/M3B0mgqJehM?si=fGAb8vtOfA28WRPr" target="_blank" rel="noopener noreferrer">episode Heavy Shell TV sebelumnya</a>.</p>
+      <p><a class="heavy-primary" href="https://www.heavyshell.tv/posts/mechanical-heavy-171730678" target="_blank" rel="noopener noreferrer">Heavy Shell TV — Mechanical Resolution</a></p>
+      <p><a href="https://www.youtube.com/watch?v=LErew0GsxVk&amp;list=PLJQTzJIaJFhk&amp;index=5" target="_blank" rel="noopener noreferrer">Tonton di YouTube</a> / <a href="https://m.youtube.com/playlist?list=PLJQTzJIaJFhk" target="_blank" rel="noopener noreferrer">Daftar putar musim ke-3</a></p>
+    </div>
+  </section>
+</dialog>
+<script src="/js/heavy-shell-modal.js?v=1"></script>
 </body>
 </html>
