@@ -123,6 +123,12 @@
   </script>
 <style>html[lang="id"] .mainan-label[lang="en"],html[lang="en"] .mainan-label[lang="id"]{display:none}</style>
 <link rel="stylesheet" href="/css/minimal-scrollbar.css?v=1">
+<style>
+.project-card[href="/projects/mainan-suara/"] .project-image-wrap { position:relative; }
+.project-card[href="/projects/mainan-suara/"] .mainan-thumb-motion { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:4; opacity:0; pointer-events:none; }
+.project-card[href="/projects/mainan-suara/"]:hover .mainan-thumb-motion,
+.project-card[href="/projects/mainan-suara/"]:focus-visible .mainan-thumb-motion { opacity:1; }
+</style>
 </head>
 
 <body class="index-page year-page">
@@ -173,7 +179,8 @@
       </a>
       <a class="project-card" href="/projects/mainan-suara/">
         <div class="project-image-wrap">
-          <img class="project-image" src="/projects/mainan-suara/media/thumbnail.jpg" alt="Mainan Suara [2025]">
+          <img class="project-image mainan-thumb-still" src="/projects/mainan-suara/media/gallery/010-53765943.jpg" alt="Mainan Suara [2025]">
+          <img class="mainan-thumb-motion" src="/projects/mainan-suara/media/2-stabilized-v2.gif" alt="" aria-hidden="true" decoding="async">
           <div class="project-fallback" aria-hidden="true">MAINAN SUARA</div>
         </div>
         <div class="project-meta"><span class="project-title"><span class="mainan-label" lang="id">Mainan Suara</span><span class="mainan-label" lang="en">t0y Box</span></span><span class="project-year">2025</span></div>
