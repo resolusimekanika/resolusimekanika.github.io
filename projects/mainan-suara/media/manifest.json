@@ -1,0 +1,24 @@
+{
+  "thumbnail": "thumbnail.jpg",
+  "hero": "hero-360.gif",
+  "gallery": [
+    "close-up.jpg",
+    "top-view.jpg",
+    "1.gif",
+    "2.gif",
+    "3.gif",
+    "gallery/001-53765932.jpg",
+    "gallery/002-53765933.jpg",
+    "gallery/003-53765934.jpg",
+    "gallery/004-53765935.jpg",
+    "gallery/005-53765936.jpg",
+    "gallery/006-53765937.jpg",
+    "gallery/007-53765939.jpg",
+    "gallery/008-53765940.jpg",
+    "gallery/009-53765941.jpg",
+    "gallery/010-53765943.jpg",
+    "gallery/011-53765945.jpg",
+    "gallery/012-53765944.jpg",
+    "gallery/013-53765946.jpg"
+  ]
+}
