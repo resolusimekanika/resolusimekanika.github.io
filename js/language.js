@@ -79,7 +79,7 @@ const SITE_COPY = {
     workshopsIntro: 'Lokakarya, zine, edisi, demonstrasi, dan proyek partisipatif.',
 
     archiveTitle: 'FILM / ANIMASI',
-    archiveIntro: 'Karya animasi, desain suara, dan karya film.',
+    archiveIntro: 'Animasi, desain suara, dan karya film.',
 
     aboutTitle: 'RESOLUSI MEKANIKA',
     aboutIntro: '',
@@ -163,7 +163,7 @@ const SITE_COPY = {
     workshopsIntro: 'Workshops, zines, editions, demonstrations, and participatory projects.',
 
     archiveTitle: 'FILM / ANIMATIONS',
-    archiveIntro: 'Animation works, sound design, and film works',
+    archiveIntro: 'Animation, sound design, and film works',
 
     aboutTitle: 'RESOLUSI MEKANIKA',
     aboutIntro: '',
