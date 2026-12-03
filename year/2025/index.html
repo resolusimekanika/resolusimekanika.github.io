@@ -141,6 +141,33 @@
 <style>
 .year-index .writing-list { margin-top:clamp(32px,4vw,56px); }
 </style>
+<style>
+#carry-on { width:min(1050px,calc(100vw - 48px)); max-width:none; max-height:calc(100dvh - 48px); border:0; padding:clamp(20px,4vw,42px); background:#fff; color:#000; overflow:auto; }
+#carry-on::backdrop { background:rgba(0,0,0,.68); }
+.carry-modal-header { display:flex; justify-content:space-between; align-items:start; gap:24px; margin-bottom:24px; }
+.carry-modal-header h2 { font:normal 22px/1.2 Arial,sans-serif; margin:0; }
+.carry-modal-header p { margin:8px 0 0; font-size:13px; }
+.carry-close { border:0; background:none; color:inherit; font:26px/1 Arial,sans-serif; padding:4px 10px; cursor:pointer; }
+.carry-spread { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:12px; }
+.carry-spread a { display:block; line-height:0; cursor:zoom-in; }
+.carry-spread img { width:100%; height:auto; display:block; }
+.carry-caption { margin-top:24px; font-size:13px; line-height:1.5; }
+.carry-caption p { margin:0 0 10px; }
+.carry-caption .carry-archive { display:inline-block; margin-top:6px; font-size:16px; color:#a60000; text-decoration:underline; text-underline-offset:3px; }
+.carry-caption .carry-archive:hover { color:#000; font-style:italic; }
+html[lang="en"] .carry-language[lang="id"],html[lang="id"] .carry-language[lang="en"] { display:none; }
+#carry-full { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:48px 52px; border:0; background:#111; color:#fff; }
+#carry-full[open] { display:flex; justify-content:center; align-items:center; }
+#carry-full::backdrop { background:#111; }
+#carry-full img { max-width:100%; max-height:100%; object-fit:contain; }
+#carry-full button { position:absolute; border:0; background:#111; color:#fff; font:26px/1 Arial,sans-serif; padding:12px; cursor:pointer; }
+#carry-full .carry-close { top:8px; right:10px; }
+#carry-prev { left:4px; top:50%; transform:translateY(-50%); }
+#carry-next { right:4px; top:50%; transform:translateY(-50%); }
+#carry-count { position:absolute; bottom:12px; font:12px Arial,sans-serif; }
+#carry-on :focus-visible,#carry-full :focus-visible { outline:1px solid currentColor; outline-offset:3px; }
+@media(max-width:600px) { #carry-on { width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; } .carry-spread { grid-template-columns:1fr; } #carry-full { padding:48px 36px; } }
+</style>
 </head>
 
 <body class="index-page year-page">
@@ -286,6 +313,10 @@
         <span class="writing-entry-title" data-i18n="titleRevelation">Baru saja kusadari bahwa benak dan kata yang terucap terasa hilang kaitan, - Dan ku tak bisa memaksakannya.</span>
         <span class="writing-entry-year">2025</span>
       </a>
+      <a class="writing-entry" id="carry-trigger" href="#carry-on" aria-haspopup="dialog">
+        <span class="writing-entry-title">Carry On</span>
+        <span class="writing-entry-year">2025</span>
+      </a>
     </div>
 
     
@@ -340,5 +371,22 @@
   <script src="/js/arena.js"></script>
   <script src="/js/thumb-cycle.js"></script>
   <script src="/js/favicon-cycle.js?v=4"></script>
+<dialog id="carry-on" aria-labelledby="carry-title">
+  <header class="carry-modal-header"><div><h2 id="carry-title">Carry On [2025]</h2><p>D. Wibowo</p></div><button class="carry-close" type="button" aria-label="Close">×</button></header>
+  <div class="carry-spread"><a href="https://static.wixstatic.com/media/e974a6_8312c1e6bfb74c899f892805775659b2~mv2.png/v1/fill/w_1200,h_1524,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Carry%20On-01.png" data-carry-index="0" aria-label="Enlarge page 1"><img src="https://static.wixstatic.com/media/e974a6_8312c1e6bfb74c899f892805775659b2~mv2.png/v1/fill/w_1200,h_1524,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Carry%20On-01.png" width="1200" height="1524" alt="Carry On — 1 / 2" loading="lazy" decoding="async"></a>
+<a href="https://static.wixstatic.com/media/e974a6_fb6911914e8c4ea386ae776a125c8b7e~mv2.png/v1/fill/w_1200,h_1520,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Carry%20On-02.png" data-carry-index="1" aria-label="Enlarge page 2"><img src="https://static.wixstatic.com/media/e974a6_fb6911914e8c4ea386ae776a125c8b7e~mv2.png/v1/fill/w_1200,h_1520,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Carry%20On-02.png" width="1200" height="1520" alt="Carry On — 2 / 2" loading="lazy" decoding="async"></a></div>
+  <section class="carry-caption">
+      <div class="carry-language" lang="en"><p>Written for <em>Strange Mathematics</em>, presented by Soft Systems, Chicago, 2025.</p><p>Special thanks to M. Martinez of Soft Systems.</p><p><a class="carry-archive" href="https://www.softsystems.site/soft-systems-archive/archive-printed-ephemera" target="_blank" rel="noopener noreferrer">Soft Systems — Printed Ephemera archive</a></p></div>
+      <div class="carry-language" lang="id"><p>Ditulis untuk pameran <em>Strange Mathematics</em>, dipersembahkan oleh Soft Systems, Chicago, 2025.</p><p>Terima kasih khusus kepada M. Martinez dari Soft Systems.</p><p><a class="carry-archive" href="https://www.softsystems.site/soft-systems-archive/archive-printed-ephemera" target="_blank" rel="noopener noreferrer">Soft Systems — Arsip Ephemera Cetak</a></p></div>
+    </section>
+</dialog>
+<dialog id="carry-full" aria-label="Carry On — fullscreen">
+  <button class="carry-close" type="button" aria-label="Close">×</button>
+  <button id="carry-prev" type="button" aria-label="Previous page">‹</button>
+  <img alt="">
+  <button id="carry-next" type="button" aria-label="Next page">›</button>
+  <span id="carry-count" aria-live="polite">1 / 2</span>
+</dialog>
+<script src="/js/carry-on-modal.js?v=1"></script>
 </body>
 </html>
