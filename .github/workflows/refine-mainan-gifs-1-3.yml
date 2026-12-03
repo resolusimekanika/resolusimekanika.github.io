@@ -1,0 +1,35 @@
+name: Stabilize GIF 1 and refine GIF 1 and 3 timing
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refine-mainan-gifs-1-3.yml'
+      - 'scripts/refine-mainan-gifs-1-3.py'
+permissions:
+  contents: write
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0 numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - run: python scripts/refine-mainan-gifs-1-3.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gif1-stabilization-preview
+          path: |
+            /tmp/gif1-comparison.jpg
+            projects/mainan-suara/media/1-stabilized.gif
+      - name: Publish refined animations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/mainan-suara/media/1-stabilized.gif projects/mainan-suara/media/3-medium-v2.gif projects/mainan-suara/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Stabilize GIF 1 and slow GIFs 1 and 3 by 1 percent"
+            git push origin HEAD:main
+          fi
