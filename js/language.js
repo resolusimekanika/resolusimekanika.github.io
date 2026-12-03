@@ -70,7 +70,7 @@ const SITE_COPY = {
     canvasIntro: 'Kanvas, lukisan, gambar, gestur, dan karya berbasis permukaan.',
 
     liveTitle: 'SUARA / PERFORMANS',
-    liveIntro: 'Pertunjukan, bunyi, Resolusi Mekanika, radio, dan set langsung.',
+    liveIntro: 'Pertunjukan, desain suara, kolaborasi, radio, dan set langsung.',
 
     writingTitle: 'SASTRA / RISET',
     writingIntro: 'Tulisan, riset, percakapan, dan artikel.',
@@ -154,7 +154,7 @@ const SITE_COPY = {
     canvasIntro: 'Canvas, painting, drawing, gesture, and surface-based works.',
 
     liveTitle: 'SOUND / PERFORMANCE',
-    liveIntro: 'Performances, sound, Resolusi Mekanika, radio, and live sets.',
+    liveIntro: 'Performances, sound design, collaborations, radio, and live sets.',
 
     writingTitle: 'WRITING / RESEARCH',
     writingIntro: 'Writing, research, conversations and articles.',
