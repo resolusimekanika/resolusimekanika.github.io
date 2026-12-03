@@ -129,6 +129,18 @@
 .project-card[href="/projects/mainan-suara/"]:hover .mainan-thumb-motion,
 .project-card[href="/projects/mainan-suara/"]:focus-visible .mainan-thumb-motion { opacity:1; }
 </style>
+<style>
+.writing-list { display:flex; flex-direction:column; width:min(875px, 100%); margin:0 0 clamp(46px, 6vw, 78px); gap:0; }
+.writing-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:24px; padding:14px 0; color:var(--white); text-decoration:none; border-bottom:1px solid currentColor; font-size:var(--menu-font-size); line-height:1.4; }
+.writing-entry:first-child { border-top:1px solid currentColor; }
+.writing-entry:hover,.writing-entry:focus-visible { color:var(--black); }
+.writing-entry:hover .writing-entry-title,.writing-entry:focus-visible .writing-entry-title { font-style:italic; }
+.writing-entry-year { font-variant-numeric:tabular-nums; white-space:nowrap; }
+@media(max-width:820px) { .writing-entry { gap:16px; font-size:var(--menu-font-size-mobile); } }
+</style>
+<style>
+.year-index .writing-list { margin-top:clamp(32px,4vw,56px); }
+</style>
 </head>
 
 <body class="index-page year-page">
@@ -260,24 +272,19 @@
         </div>
       </a>
 
-      <a class="project-card" href="https://docs.google.com/document/d/17O0ZZDrcC7CPbW4JZqrH72FF_jx4xOclV1v98cMuYh4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
-        <div class="project-image-wrap text-thumbnail">
-          <div class="text-thumbnail-copy" data-i18n="titleMacamPagi">Macam Pagi: Perbincangan Dengan Ibu</div>
-        </div>
-        <div class="project-meta">
-          <span class="project-title" data-i18n="titleMacamPagi">Macam Pagi: Perbincangan Dengan Ibu</span>
-          <span class="project-year">2025</span>
-        </div>
-      </a>
+      
 
-      <a class="project-card" href="https://disfordinda.substack.com/p/having-a-sort-of-revelation-that?r=3sil5n&utm_medium=ios&triedRedirect=true" target="_blank" rel="noopener noreferrer">
-        <div class="project-image-wrap text-thumbnail">
-          <div class="text-thumbnail-copy" data-i18n="titleRevelation">Baru saja kusadari bahwa benak dan kata yang terucap terasa hilang kaitan, - Dan ku tak bisa memaksakannya.</div>
-        </div>
-        <div class="project-meta">
-          <span class="project-title" data-i18n="titleRevelation">Baru saja kusadari bahwa benak dan kata yang terucap terasa hilang kaitan, - Dan ku tak bisa memaksakannya.</span>
-          <span class="project-year">2025</span>
-        </div>
+      
+    </div>
+
+    <div class="writing-list" aria-label="Articles from 2025">
+      <a class="writing-entry" href="https://docs.google.com/document/d/17O0ZZDrcC7CPbW4JZqrH72FF_jx4xOclV1v98cMuYh4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <span class="writing-entry-title" data-i18n="titleMacamPagi">Macam Pagi: Perbincangan Dengan Ibu</span>
+        <span class="writing-entry-year">2025</span>
+      </a>
+      <a class="writing-entry" href="https://disfordinda.substack.com/p/having-a-sort-of-revelation-that?r=3sil5n&utm_medium=ios&triedRedirect=true" target="_blank" rel="noopener noreferrer">
+        <span class="writing-entry-title" data-i18n="titleRevelation">Baru saja kusadari bahwa benak dan kata yang terucap terasa hilang kaitan, - Dan ku tak bisa memaksakannya.</span>
+        <span class="writing-entry-year">2025</span>
       </a>
     </div>
 
