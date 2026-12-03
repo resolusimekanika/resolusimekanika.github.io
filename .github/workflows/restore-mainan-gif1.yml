@@ -1,0 +1,28 @@
+name: Restore GIF 1 original framing
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/restore-mainan-gif1.yml'
+      - 'scripts/restore-mainan-gif1.py'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/restore-mainan-gif1.py
+      - name: Publish original framing with slower timing
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/mainan-suara/media/1-original-framing-v2.gif projects/mainan-suara/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore original GIF 1 framing and retain 1 percent slower playback"
+            git push origin HEAD:main
+          fi
