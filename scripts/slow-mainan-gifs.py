@@ -2,7 +2,7 @@ from pathlib import Path
 import struct
 
 root = Path("projects/mainan-suara")
-names = ["hero-cropped", "1", "2", "3"]
+names = ["1", "2", "3"]
 
 def retime(data):
     # Modify only Graphic Control Extension delay fields, without decoding,
@@ -30,7 +30,7 @@ def retime(data):
                 if b[p] != 4 or b[p+5] != 0:
                     raise ValueError("Invalid graphic control extension")
                 old = struct.unpack_from("<H", b, p+2)[0]
-                new = min(65535, max(2, round(old * 1.2)))
+                new = min(65535, max(2, round(old * 1.8)))
                 struct.pack_into("<H", b, p+2, new)
                 changes.append((old, new))
                 p += 6
@@ -54,13 +54,15 @@ html = page.read_text(encoding="utf-8")
 outputs = []
 for name in names:
     source = root / "media" / (name + ".gif")
-    target = root / "media" / (name + "-slow.gif")
+    target = root / "media" / (name + "-slower.gif")
     data, delays = retime(source.read_bytes())
     print(name, len(delays), "frame delays:", sorted(set(delays)), "(centiseconds)")
     outputs.append((target, data))
     for attr in ("src", "href"):
         old = f'{attr}="media/{name}.gif"'
-        new = f'{attr}="media/{name}-slow.gif"'
+        new = f'{attr}="media/{name}-slower.gif"'
+        previous = f'{attr}="media/{name}-slow.gif"'
+        html = html.replace(previous, new)
         if old not in html and new not in html:
             raise RuntimeError(f"Missing page reference: {old}")
         html = html.replace(old, new)

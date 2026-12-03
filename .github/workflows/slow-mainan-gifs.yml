@@ -21,8 +21,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects/mainan-suara/media/*-slow.gif projects/mainan-suara/index.html
+          git add projects/mainan-suara/media/*-slower.gif projects/mainan-suara/index.html
           if ! git diff --cached --quiet; then
-            git commit -m "Slow all Mainan Suara GIFs by extending frame delays"
+            git commit -m "Further slow Mainan Suara GIFs 1–3"
             git push origin HEAD:main
           fi
