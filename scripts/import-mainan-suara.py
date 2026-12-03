@@ -26,6 +26,8 @@ Image.MAX_IMAGE_PIXELS = 80_000_000
 
 def api(path, **params):
     response = session.get(API + path, params=params, timeout=40)
+    if not response.ok:
+        print(f"Are.na API error {response.status_code}: {response.text[:800]}", flush=True)
     response.raise_for_status()
     return response.json()
 
@@ -36,7 +38,7 @@ def contents(slug):
     result = []
     page = 1
     while page:
-        data = api(f"/channels/{slug}/contents", per=100, page=page, sort="position")
+        data = api(f"/channels/{slug}/contents", per=100, page=page, sort="position_asc")
         result.extend(data["data"])
         page = data.get("meta", {}).get("next_page")
         if len(result) > 500:
