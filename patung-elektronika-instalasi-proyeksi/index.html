@@ -136,6 +136,23 @@
 .bowls-thumb-card:is(:hover,:focus-visible) .bowls-thumb-motion.is-ready { opacity:1; }
 @media(prefers-reduced-motion:reduce) { .bowls-thumb-card:is(:hover,:focus-visible) .bowls-thumb-motion.is-ready { opacity:0; } }
 </style>
+<style>
+html[lang="en"] .speakers-lang[lang="id"],html[lang="id"] .speakers-lang[lang="en"]{display:none}
+#speakers { box-sizing:border-box; width:min(875px,calc(100vw - 32px)); max-height:calc(100dvh - 40px); padding:24px; background:#fff; color:#000; border:0; overflow:auto; }
+#speakers::backdrop { background:rgba(0,0,0,.8); }
+#speakers .speakers-header { display:flex; align-items:start; justify-content:space-between; gap:16px; margin-bottom:18px; }
+#speakers h2 { font:inherit; font-size:15px; margin:0; }
+#speakers .speakers-close { background:none; color:#000; border:0; font:24px/1 Arial,sans-serif; padding:0 4px; cursor:pointer; }
+#speakers .speakers-photo { width:100%; height:auto; display:block; }
+#speakers .speakers-photo:not([src]) { display:none; }
+#speakers .speakers-image-link { color:#000; font-size:12px; text-decoration:underline; }
+#speakers .speakers-specs { margin-top:20px; font-size:13px; line-height:1.5; }
+#speakers .speakers-specs h3 { font-size:12px; font-weight:normal; margin:0 0 10px; }
+#speakers dl { display:grid; grid-template-columns:minmax(95px,28%) minmax(0,1fr); gap:7px 14px; margin:0; }
+#speakers dt,#speakers dd { margin:0; }
+#speakers a:hover,#speakers button:hover { color:#a60000; }
+@media(max-width:480px){#speakers{padding:16px}#speakers dl{gap:6px 10px}}
+</style>
 </head>
 <body class="index-page submenu-page">
   <header class="site-header">
@@ -161,6 +178,11 @@
     <h1 class="section-heading" data-i18n="spatialTitle" style="font-size:9px !important;">PATUNG / ELEKTRONIKA / INSTALASI / PROYEKSI</h1>
     <p class="section-intro" data-i18n="spatialIntro">Patung, elektronika, instalasi, proyeksi, dan karya ruang.</p>
     <div class="section-grid" aria-label="PATUNG / ELEKTRONIKA / INSTALASI / PROYEKSI">
+      <a class="project-card" href="#speakers" id="speakers-trigger" aria-haspopup="dialog">
+        <div class="project-image-wrap"><img class="project-image" data-arena-block="47767938" alt="Speakers [2026]"><div class="project-fallback" aria-hidden="true">SPEAKERS</div></div>
+        <div class="project-meta"><span class="project-title"><span class="speakers-lang" lang="id">Pengeras Suara</span><span class="speakers-lang" lang="en">Speakers</span></span><span class="project-year">2026</span></div>
+      </a>
+
       <a class="project-card bowls-thumb-card" href="/projects/bowls/">
         <div class="project-image-wrap">
           <img class="project-image bowls-thumb-still" src="https://d2w9rnfcy7mm78.cloudfront.net/53775532/original_0937b3c3e752861a7acc0f872eee16b4.jpg?bc=0" alt="Bowls [2025–2026]" loading="lazy">
@@ -246,7 +268,27 @@
   </div>
 
   <script src="/js/language.js?v=film-nav-v1"></script>
-  <script src="/js/arena.js"></script>
+  <dialog id="speakers" aria-labelledby="speakers-title">
+<header class="speakers-header"><h2 id="speakers-title"><span class="speakers-lang" lang="en">Speakers [2026]<br>Pengeras Suara</span><span class="speakers-lang" lang="id">Pengeras Suara [2026]<br>Speakers</span></h2><button class="speakers-close" type="button" aria-label="Close">×</button></header>
+<img class="speakers-photo" data-arena-block="47767938" alt="Speakers [2026]" decoding="async">
+<a class="speakers-image-link" href="https://www.are.na/block/47767938" target="_blank" rel="noopener noreferrer">Are.na</a>
+<section class="speakers-specs">
+<div class="speakers-lang" lang="en"><h3>Artwork specifications</h3><dl><dt>Configuration</dt><dd>Wedge-shaped stereo speakers (left and right consoles)</dd>
+<dt>Placement</dt><dd>Multi-directional — vertical, horizontal, as floor monitors, or against wall corners</dd>
+<dt>Materials</dt><dd>Maple and cherry hardwood</dd>
+<dt>Drivers</dt><dd>8-inch diameter mid-bass speakers</dd>
+<dt>Controls</dt><dd>Volume, treble and bass adjustments</dd>
+<dt>Connectivity</dt><dd>1/8-inch TRS AUX input and Bluetooth</dd></dl></div>
+<div class="speakers-lang" lang="id"><h3>Spesifikasi karya</h3><dl><dt>Konfigurasi</dt><dd>Pengeras suara stereo berbentuk baji (unit kiri dan kanan)</dd>
+<dt>Penempatan</dt><dd>Multiarah — vertikal, horizontal, sebagai monitor lantai, atau di sudut dinding</dd>
+<dt>Material</dt><dd>Kayu keras maple dan cherry</dd>
+<dt>Driver</dt><dd>Pengeras suara mid-bass berdiameter 8 inci</dd>
+<dt>Kontrol</dt><dd>Pengaturan volume, treble, dan bass</dd>
+<dt>Konektivitas</dt><dd>Input AUX TRS 1/8 inci dan Bluetooth</dd></dl></div>
+</section>
+</dialog>
+<script src="/js/arena.js"></script>
     <script src="/js/favicon-cycle.js?v=4"></script>
+<script src="/js/speakers-modal.js?v=1"></script>
 </body>
 </html>
