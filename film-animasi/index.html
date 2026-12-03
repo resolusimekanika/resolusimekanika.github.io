@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico?v=favicon-v4" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-black.png?v=favicon-v4">
+<title>FILM / ANIMASI — Resolusi Mekanika</title>
+  <link rel="stylesheet" href="/css/site.css?v=submenu-title-9px-v4">
+  <!-- Chrome-only cursor fallback: inline + data URI so there is no cache or load race -->
+  <style id="chrome-custom-cursor-style">
+    #chrome-custom-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 2147483647;
+      display: none;
+      width: 32px;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      image-rendering: pixelated;
+      transform: translate3d(-100px,-100px,0);
+      will-change: transform;
+    }
+
+    #chrome-custom-cursor.is-link {
+      width: 21px;
+    }
+
+    @media (min-width: 821px) {
+      html.chrome-custom-cursor-active,
+      html.chrome-custom-cursor-active body,
+      html.chrome-custom-cursor-active body *,
+      html.chrome-custom-cursor-active body *::before,
+      html.chrome-custom-cursor-active body *::after {
+        cursor: none !important;
+      }
+
+      html.chrome-custom-cursor-active #chrome-custom-cursor {
+        display: block !important;
+      }
+    }
+  </style>
+  <script id="chrome-custom-cursor-script">
+    (() => {
+      const ua = navigator.userAgent || '';
+      const isDesktopChrome = /Chrome\/\d+/.test(ua) && !/Edg\/|OPR\//.test(ua);
+      if (!isDesktopChrome) return;
+
+      const MOBILE_MAX = 820;
+      const DEFAULT_CURSOR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAdCAYAAADLnm6HAAAA1ElEQVR4nM1W0RLDIAhLdv3/X85eZo96uApjVR6VQpoYlAAEAJKIgiCp0Z7X41XR9JcgPgwAeRb6v/bqjHJOAJJAMgTEo/vbt17+cgkuACQ1JoYH6a8ALBCSegLIXhLYeEqOiwuGSUF3DGq4NlwuwRQDZzIZZuFuVoQANBB9kdnmW94FYQDV7kgzUDWslksQPoRukYQ7WhzRRsH8/V0wZMD4/bKe8X+/fjuIrKYk1e9lgewvQcWtZ2OKJUy8io12dq0E6HoJqujOBiMT0J7qKuDLJXgDFQmjExjSuXkAAAAASUVORK5CYII=';
+      const LINK_CURSOR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAgCAYAAAD9oDOIAAABZElEQVR4nM1Vu22FQBCctV9C8CScEdIBEoj8mricBqjAAXTgFghJkNzBQQF04IAOniMTWesAeH7g4w+SR7oAOEa7szu7kFLmAJiZcdR5wgm4kxIRe553O5RUKQXf900i4sNIhRCwLGsvX4OHQt0BgF3XvR1aqEcptsihJd0rxWXsQxAEEEIAaDoDAJiZdpHatg3btldF2GFR83cFWKrvKkcppdAVb8ooq0g7jedwrveXotM3yzIzz3OtFKPVn8NUd/yP9IfQTjfdQNkKtIPolPRXF4po2v51XT8fHqlhGN+jpHEcg4hGI3Nd95OZaXjKsnzRpk9EcBznKwzD1/b5DWgaXykFAEjT1CQi1o7DJesEAA/vRFHUvfuzTnqRJkmCJEkgpSyu1+vHnH5j6JFWVYWiKMDMYishgN/0sWCDQmMS3X8Xy7LepZQAgD0p9zAV2dZIqb28GMM9pWup1TaVUhZzd34AJwLhalgTBpwAAAAASUVORK5CYII=';
+      const root = document.documentElement;
+
+      const cursor = document.createElement('img');
+      cursor.id = 'chrome-custom-cursor';
+      cursor.src = DEFAULT_CURSOR;
+      cursor.alt = '';
+      cursor.draggable = false;
+      cursor.setAttribute('aria-hidden', 'true');
+      root.appendChild(cursor);
+
+      let linkMode = false;
+
+      function isDesktop() {
+        return window.innerWidth > MOBILE_MAX;
+      }
+
+      function targetIsLink(target) {
+        return target instanceof Element && !!target.closest('a[href], [role="link"]');
+      }
+
+      function setMode(nextLinkMode) {
+        if (nextLinkMode === linkMode) return;
+        linkMode = nextLinkMode;
+        cursor.src = linkMode ? LINK_CURSOR : DEFAULT_CURSOR;
+        cursor.classList.toggle('is-link', linkMode);
+      }
+
+      function update(x, y, target) {
+        if (!isDesktop()) {
+          root.classList.remove('chrome-custom-cursor-active');
+          return;
+        }
+
+        root.classList.add('chrome-custom-cursor-active');
+        setMode(targetIsLink(target));
+        cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      }
+
+      if (isDesktop()) {
+        root.classList.add('chrome-custom-cursor-active');
+      }
+
+      document.addEventListener('mousemove', event => {
+        update(event.clientX, event.clientY, event.target);
+      }, { capture: true, passive: true });
+
+      document.addEventListener('pointermove', event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        update(event.clientX, event.clientY, event.target);
+      }, { capture: true, passive: true });
+
+      document.addEventListener('mouseover', event => {
+        if (!isDesktop()) return;
+        setMode(targetIsLink(event.target));
+      }, { capture: true, passive: true });
+
+      window.addEventListener('resize', () => {
+        root.classList.toggle('chrome-custom-cursor-active', isDesktop());
+      }, { passive: true });
+
+      window.addEventListener('blur', () => {
+        cursor.style.transform = 'translate3d(-100px,-100px,0)';
+      });
+
+      document.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate3d(-100px,-100px,0)';
+      }, true);
+    })();
+  </script>
+<link rel="stylesheet" href="/css/minimal-scrollbar.css?v=1">
+</head>
+
+<body class="index-page submenu-page">
+  <header class="site-header">
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="/" data-i18n="navWork">KARYA</a>
+      <a href="/patung-elektronika-instalasi-proyeksi/" data-i18n="navSpatial">PATUNG / ELEKTRONIKA / INSTALASI / PROYEKSI</a>
+            <a href="/kanvas-gestur/" data-i18n="navCanvas">KANVAS / GESTUR</a>
+<a href="/live-suara/" data-i18n="navLive">SUARA / PERFORMANS</a>
+      <a href="/sastra-riset/" data-i18n="navWriting">SASTRA / RISET</a>
+      <a href="/lokakarya-demo/" data-i18n="navWorkshops">LOKAKARYA / DEMO</a>
+      <a href="/film-animasi/" data-i18n="navArchive" aria-current="page">FILM / ANIMASI</a>
+      <a href="/tentang/" data-i18n="navAbout">TENTANG</a>
+    </nav>
+
+    <a class="wordmark" href="/" aria-label="Resolusi Mekanika home">
+      <span class="wordmark-normal"><span>Resolusi</span><span>Mekanika</span></span>
+      <span class="wordmark-hover" aria-hidden="true"><span>Mechanical</span><span>Resolution</span></span>
+    </a>
+
+    <div class="language-switch" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="id" aria-pressed="true">BAHASA</button>
+    </div>
+  </header>
+
+  <main class="section-index">
+    <h1 class="section-heading" data-i18n="archiveTitle" style="font-size:9px !important;">FILM / ANIMASI</h1>
+    <p class="section-intro" data-i18n="archiveIntro">Karya animasi, desain suara, dan karya film.</p>
+
+    <div class="section-grid" aria-label="Film and animation">
+      <a class="project-card" href="https://jonnipeppers.com/totb" target="_blank" rel="noopener noreferrer">
+        <div class="project-image-wrap">
+          <img class="project-image" src="https://images.squarespace-cdn.com/content/v1/5a5c2d5e7131a5111d975d3f/e784522f-f0ba-4382-a69b-ebd22695be0c/tatb+poster+2.png?format=1500w" alt="Take Off the Blindfold, Adjust Your Eyes, Look in the Mirror, See the Face of Your Mother x Sound Design for Jonni Peppers">
+          <div class="project-fallback" aria-hidden="true">TAKE OFF THE BLINDFOLD</div>
+        </div>
+        <div class="project-meta">
+          <span class="project-title" data-i18n="titleTakeOffBlindfold">Take Off the Blindfold, Adjust Your Eyes, Look in the Mirror, See the Face of Your Mother x Sound Design untuk Jonni Peppers</span>
+          <span class="project-year">2025</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://www.youtube.com/watch?v=hC_cboRvQyg" target="_blank" rel="noopener noreferrer">
+        <div class="project-image-wrap">
+          <img class="project-image" src="https://i.ytimg.com/vi/hC_cboRvQyg/maxresdefault.jpg" alt="Studio Cacing x The Panturas — Ombak Banyu Asmara">
+          <div class="project-fallback" aria-hidden="true">OMBAK BANYU ASMARA</div>
+        </div>
+        <div class="project-meta">
+          <span class="project-title">Studio Cacing × The Panturas — Ombak Banyu Asmara</span>
+          <span class="project-year" data-i18n="categoryAnimation">ANIMASI</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://www.youtube.com/watch?t=91s&v=dgyD9Pt5HRs" target="_blank" rel="noopener noreferrer">
+        <div class="project-image-wrap">
+          <img class="project-image" src="https://i.ytimg.com/vi/dgyD9Pt5HRs/maxresdefault.jpg" alt="Rendang of Death">
+          <div class="project-fallback" aria-hidden="true">RENDANG OF DEATH</div>
+        </div>
+        <div class="project-meta">
+          <span class="project-title">Rendang of Death</span>
+          <span class="project-year" data-i18n="categoryAnimation">ANIMASI</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://www.youtube.com/watch?v=sJFdG9kRTKs" target="_blank" rel="noopener noreferrer">
+        <div class="project-image-wrap">
+          <img class="project-image" src="https://i.ytimg.com/vi/sJFdG9kRTKs/maxresdefault.jpg" alt="Aromaniac">
+          <div class="project-fallback" aria-hidden="true">AROMANIAC</div>
+        </div>
+        <div class="project-meta">
+          <span class="project-title">Aromaniac</span>
+          <span class="project-year" data-i18n="categoryAnimation">ANIMASI</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://www.youtube.com/watch?v=bDMcyiG2WbA" target="_blank" rel="noopener noreferrer">
+        <div class="project-image-wrap">
+          <img class="project-image" src="https://i.ytimg.com/vi/bDMcyiG2WbA/maxresdefault.jpg" alt="Stay Away Stay Alive: The Anthology">
+          <div class="project-fallback" aria-hidden="true">STAY AWAY STAY ALIVE</div>
+        </div>
+        <div class="project-meta">
+          <span class="project-title" data-i18n="titleStayAway">Stay Away Stay Alive - Sebuah Antologi</span>
+          <span class="project-year" data-i18n="categoryAnimation">ANIMASI</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <div class="site-footer-group">
+    <nav class="year-timeline" aria-label="Project timeline by year">
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span data-i18n="titleArsipTerbagi">Arsip Terbagi</span>
+          <span>Dangdut Stereo — Petikan Sumatra</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2026/">2026</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Post-Acoustic Instrumentology: Dunia Dalam Suara</span>
+          <span data-i18n="titleProyeksiGerilya">Saat Adil Binasa, Setia Kekal Derita</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2025/">2025</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Jamu Keliling</span>
+          <span>Dangdut Stereo — Asian Improv aRTs Midwest</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2024/">2024</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span data-i18n="titleSuratJakarta">Surat Cinta Untuk Jakarta (Nota-nota Kolektif dari 2023-2026)</span>
+          <span>Erat</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2023/">2023</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Rendang of Death</span>
+          <span>(VR) vj:play extended.asia</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2020/">2020</a>
+      </div>
+    </nav>
+    <footer class="site-footer">
+      <a href="mailto:mechanicalresolution@gmail.com">mechanicalresolution@gmail.com</a>
+    </footer>
+  </div>
+
+  <script src="/js/language.js?v=film-nav-v1"></script>
+    <script src="/js/favicon-cycle.js?v=4"></script>
+</body>
+</html>
