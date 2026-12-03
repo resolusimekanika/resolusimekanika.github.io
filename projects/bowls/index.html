@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico?v=favicon-v4" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-black.png?v=favicon-v4">
+<title>Bowls [2025–2026] — Resolusi Mekanika</title>
+  <link rel="stylesheet" href="/css/site.css?v=project-bottom-meta-v1">
+  <!-- Chrome-only cursor fallback: inline + data URI so there is no cache or load race -->
+  <style id="chrome-custom-cursor-style">
+    #chrome-custom-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 2147483647;
+      display: none;
+      width: 32px;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      image-rendering: pixelated;
+      transform: translate3d(-100px,-100px,0);
+      will-change: transform;
+    }
+
+    #chrome-custom-cursor.is-link {
+      width: 21px;
+    }
+
+    @media (min-width: 821px) {
+      html.chrome-custom-cursor-active,
+      html.chrome-custom-cursor-active body,
+      html.chrome-custom-cursor-active body *,
+      html.chrome-custom-cursor-active body *::before,
+      html.chrome-custom-cursor-active body *::after {
+        cursor: none !important;
+      }
+
+      html.chrome-custom-cursor-active #chrome-custom-cursor {
+        display: block !important;
+      }
+    }
+  </style>  <script id="chrome-custom-cursor-script">
+    (() => {
+      const ua = navigator.userAgent || '';
+      const isDesktopChrome = /Chrome\/\d+/.test(ua) && !/Edg\/|OPR\//.test(ua);
+      if (!isDesktopChrome) return;
+
+      const MOBILE_MAX = 820;
+      const DEFAULT_CURSOR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAdCAYAAADLnm6HAAAA1ElEQVR4nM1W0RLDIAhLdv3/X85eZo96uApjVR6VQpoYlAAEAJKIgiCp0Z7X41XR9JcgPgwAeRb6v/bqjHJOAJJAMgTEo/vbt17+cgkuACQ1JoYH6a8ALBCSegLIXhLYeEqOiwuGSUF3DGq4NlwuwRQDZzIZZuFuVoQANBB9kdnmW94FYQDV7kgzUDWslksQPoRukYQ7WhzRRsH8/V0wZMD4/bKe8X+/fjuIrKYk1e9lgewvQcWtZ2OKJUy8io12dq0E6HoJqujOBiMT0J7qKuDLJXgDFQmjExjSuXkAAAAASUVORK5CYII=';
+      const LINK_CURSOR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAgCAYAAAD9oDOIAAABZElEQVR4nM1Vu22FQBCctV9C8CScEdIBEoj8mricBqjAAXTgFghJkNzBQQF04IAOniMTWesAeH7g4w+SR7oAOEa7szu7kFLmAJiZcdR5wgm4kxIRe553O5RUKQXf900i4sNIhRCwLGsvX4OHQt0BgF3XvR1aqEcptsihJd0rxWXsQxAEEEIAaDoDAJiZdpHatg3btldF2GFR83cFWKrvKkcppdAVb8ooq0g7jedwrveXotM3yzIzz3OtFKPVn8NUd/yP9IfQTjfdQNkKtIPolPRXF4po2v51XT8fHqlhGN+jpHEcg4hGI3Nd95OZaXjKsnzRpk9EcBznKwzD1/b5DWgaXykFAEjT1CQi1o7DJesEAA/vRFHUvfuzTnqRJkmCJEkgpSyu1+vHnH5j6JFWVYWiKMDMYishgN/0sWCDQmMS3X8Xy7LepZQAgD0p9zAV2dZIqb28GMM9pWup1TaVUhZzd34AJwLhalgTBpwAAAAASUVORK5CYII=';
+      const root = document.documentElement;
+
+      const cursor = document.createElement('img');
+      cursor.id = 'chrome-custom-cursor';
+      cursor.src = DEFAULT_CURSOR;
+      cursor.alt = '';
+      cursor.draggable = false;
+      cursor.setAttribute('aria-hidden', 'true');
+      root.appendChild(cursor);
+
+      let linkMode = false;
+
+      function isDesktop() {
+        return window.innerWidth > MOBILE_MAX;
+      }
+
+      function targetIsLink(target) {
+        return target instanceof Element && !!target.closest('a[href], [role="link"]');
+      }
+
+      function setMode(nextLinkMode) {
+        if (nextLinkMode === linkMode) return;
+        linkMode = nextLinkMode;
+        cursor.src = linkMode ? LINK_CURSOR : DEFAULT_CURSOR;
+        cursor.classList.toggle('is-link', linkMode);
+      }
+
+      function update(x, y, target) {
+        if (!isDesktop()) {
+          root.classList.remove('chrome-custom-cursor-active');
+          return;
+        }
+
+        root.classList.add('chrome-custom-cursor-active');
+        setMode(targetIsLink(target));
+        cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      }
+
+      if (isDesktop()) {
+        root.classList.add('chrome-custom-cursor-active');
+      }
+
+      document.addEventListener('mousemove', event => {
+        update(event.clientX, event.clientY, event.target);
+      }, { capture: true, passive: true });
+
+      document.addEventListener('pointermove', event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        update(event.clientX, event.clientY, event.target);
+      }, { capture: true, passive: true });
+
+      document.addEventListener('mouseover', event => {
+        if (!isDesktop()) return;
+        setMode(targetIsLink(event.target));
+      }, { capture: true, passive: true });
+
+      window.addEventListener('resize', () => {
+        root.classList.toggle('chrome-custom-cursor-active', isDesktop());
+      }, { passive: true });
+
+      window.addEventListener('blur', () => {
+        cursor.style.transform = 'translate3d(-100px,-100px,0)';
+      });
+
+      document.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate3d(-100px,-100px,0)';
+      }, true);
+    })();
+  </script>
+  <style>
+html:has(body.bowls-page),body.bowls-page { background:#fff; }
+body.bowls-page { color:#000; --white:#000; --black:#000; --scroll-control-bg:#fff; --scroll-control-fg:#000; }
+.bowls-page .project-tags,.bowls-page .project-bottom-meta { color:#000; }
+.bowls-page .gallery-image { width:100%; height:auto; display:block; }
+.bowls-page .site-header .primary-nav a:hover,.bowls-page .site-header .primary-nav a:focus-visible,.bowls-page .site-header .language-switch button:hover,.bowls-page .site-header .language-switch button:focus-visible,.bowls-page .site-header .wordmark:hover .wordmark-hover { color:#a60000 !important; }
+html[lang="en"] .bowls-label[lang="id"],html[lang="id"] .bowls-label[lang="en"] { display:none; }
+#bowls-lightbox { position:fixed; inset:0; box-sizing:border-box; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:44px; border:0; background:#101010; color:#fff; }
+#bowls-lightbox[open] { display:flex; align-items:center; justify-content:center; }
+#bowls-lightbox::backdrop { background:#101010; }
+#bowls-lightbox img { max-width:100%; max-height:100%; object-fit:contain; }
+#bowls-lightbox button { position:absolute; color:#fff; background:#222; border:0; padding:8px 12px; font:28px/1 Arial,sans-serif; z-index:2; }
+#bowls-lightbox .bowls-close { top:8px; right:8px; }
+#bowls-lightbox .bowls-prev { left:8px; top:50%; }
+#bowls-lightbox .bowls-next { right:8px; top:50%; }
+#bowls-count { position:absolute; bottom:12px; font:12px Arial,sans-serif; }
+.bowls-page .project-back-top,.bowls-page.has-scrolled .site-header .language-switch { --scroll-control-bg:#fff; --scroll-control-fg:#000; }
+</style>
+<link rel="stylesheet" href="/css/project-scroll.css?v=2">
+<style>
+/* Palette-aware navigation rollover; normal colors remain unchanged. */
+body .site-header .primary-nav a:hover,
+body .site-header .primary-nav a:focus-visible,
+body .site-header .language-switch button:hover,
+body .site-header .language-switch button:focus-visible,
+body .site-header .wordmark:hover .wordmark-hover,
+body .site-header .wordmark:focus-visible .wordmark-hover { color: #a60000 !important; }
+</style>
+<link rel="stylesheet" href="/css/minimal-scrollbar.css?v=1">
+</head>
+
+<body class="project-page bowls-page">
+  <header class="site-header">
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="/" data-i18n="navWork" aria-current="page">KARYA</a>
+      <a href="/patung-elektronika-instalasi-proyeksi/" data-i18n="navSpatial">PATUNG / ELEKTRONIKA / INSTALASI / PROYEKSI</a>
+            <a href="/kanvas-gestur/" data-i18n="navCanvas">KANVAS / GESTUR</a>
+<a href="/live-suara/" data-i18n="navLive">SUARA / PERFORMANS</a>
+      <a href="/sastra-riset/" data-i18n="navWriting">SASTRA / RISET</a>
+      <a href="/lokakarya-demo/" data-i18n="navWorkshops">LOKAKARYA / DEMO</a>
+      <a href="/film-animasi/" data-i18n="navArchive">FILM / ANIMASI</a>
+      <a href="/tentang/" data-i18n="navAbout">TENTANG</a>
+    </nav>
+
+    <a class="wordmark" href="/" aria-label="Resolusi Mekanika home">
+      <span class="wordmark-normal">
+        <span>Resolusi</span>
+        <span>Mekanika</span>
+      </span>
+      <span class="wordmark-hover" aria-hidden="true">
+        <span>Mechanical</span>
+        <span>Resolution</span>
+      </span>
+    </a>
+
+    <div class="language-switch" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="id" aria-pressed="true">BAHASA</button>
+    </div>
+  </header>
+
+  <section class="project-intro">
+    <h1 class="project-heading"><span class="bowls-label" lang="id">Mangkuk [2025–2026]</span><span class="bowls-label" lang="en">Bowls [2025–2026]</span></h1>
+    <p class="project-tags"><span class="bowls-label" lang="id">Bowls</span><span class="bowls-label" lang="en">Mangkuk</span></p>
+  </section>
+  <main id="gallery" class="gallery" aria-label="Bowls documentation">
+    <figure class="gallery-item" data-contact-number="34" data-arena-block="53775565"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775565/original_a7af0a9ff3a8ae3f20b0a68563712a01.jpg?bc=0" aria-label="Bowls — 1 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775565/original_a7af0a9ff3a8ae3f20b0a68563712a01.jpg?bc=0" alt="Bowls — DSC07894.jpg" fetchpriority="high" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="32" data-arena-block="53775562"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775562/original_05d87445b1ff0cf190fb689945e7a5c8.jpg?bc=0" aria-label="Bowls — 2 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775562/original_05d87445b1ff0cf190fb689945e7a5c8.jpg?bc=0" alt="Bowls — DSC07892.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="12" data-arena-block="53775518"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775518/original_e76ca896dfbbfcc6c5c783332d50bc73.jpg?bc=0" aria-label="Bowls — 3 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775518/original_e76ca896dfbbfcc6c5c783332d50bc73.jpg?bc=0" alt="Bowls — DSC07863.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="8" data-arena-block="53775514"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775514/original_9c2fd3ef7725982fe389570f64c2d39b.jpg?bc=0" aria-label="Bowls — 4 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775514/original_9c2fd3ef7725982fe389570f64c2d39b.jpg?bc=0" alt="Bowls — DSC07852.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="21" data-arena-block="53775527"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775527/original_4b25fc94937d66ecbb04dfa31c637794.jpg?bc=0" aria-label="Bowls — 5 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775527/original_4b25fc94937d66ecbb04dfa31c637794.jpg?bc=0" alt="Bowls — DSC07878.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="47" data-arena-block="53775578"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775578/original_56ecbdb4d98f030c178466ef4bb0af26.jpg?bc=0" aria-label="Bowls — 6 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775578/original_56ecbdb4d98f030c178466ef4bb0af26.jpg?bc=0" alt="Bowls — DSC07909.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="48" data-arena-block="53775579"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775579/original_6fb3a9ff51bf4a8c6fa1415b7a8cc97e.jpg?bc=0" aria-label="Bowls — 7 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775579/original_6fb3a9ff51bf4a8c6fa1415b7a8cc97e.jpg?bc=0" alt="Bowls — DSC07910.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="49" data-arena-block="53775580"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775580/original_8b5a189f6ff9462e9e89bb23563d11ed.jpg?bc=0" aria-label="Bowls — 8 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775580/original_8b5a189f6ff9462e9e89bb23563d11ed.jpg?bc=0" alt="Bowls — DSC07911.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="40" data-arena-block="53775571"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775571/original_ba8ed37c2cbfad8465be13147f6c4f10.jpg?bc=0" aria-label="Bowls — 9 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775571/original_ba8ed37c2cbfad8465be13147f6c4f10.jpg?bc=0" alt="Bowls — DSC07900.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="41" data-arena-block="53775572"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775572/original_8ac0339ddf322a379d964a2bc09792a2.jpg?bc=0" aria-label="Bowls — 10 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775572/original_8ac0339ddf322a379d964a2bc09792a2.jpg?bc=0" alt="Bowls — DSC07902.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="44" data-arena-block="53775575"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775575/original_45b7f33052e5ef797caa57defeb70f7a.jpg?bc=0" aria-label="Bowls — 11 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775575/original_45b7f33052e5ef797caa57defeb70f7a.jpg?bc=0" alt="Bowls — DSC07905.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="65" data-arena-block="53775597"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775597/original_2d46060428255897a1c6bbb727a942a4.jpg?bc=0" aria-label="Bowls — 12 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775597/original_2d46060428255897a1c6bbb727a942a4.jpg?bc=0" alt="Bowls — DSC07932.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="50" data-arena-block="53775581"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775581/original_8d265c6a4ef0e27e3ac3e7d458fefa27.jpg?bc=0" aria-label="Bowls — 13 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775581/original_8d265c6a4ef0e27e3ac3e7d458fefa27.jpg?bc=0" alt="Bowls — DSC07912.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="51" data-arena-block="53775582"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775582/original_af09b59ea267d1cab45f911ceb0e6d34.jpg?bc=0" aria-label="Bowls — 14 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775582/original_af09b59ea267d1cab45f911ceb0e6d34.jpg?bc=0" alt="Bowls — DSC07913.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="57" data-arena-block="53775588"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775588/original_36fc60f10d92d7d60fd50beac1db8993.jpg?bc=0" aria-label="Bowls — 15 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775588/original_36fc60f10d92d7d60fd50beac1db8993.jpg?bc=0" alt="Bowls — DSC07921.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="46" data-arena-block="53775577"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775577/original_b834a6cf2f18a59e621eb7603880f809.jpg?bc=0" aria-label="Bowls — 16 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775577/original_b834a6cf2f18a59e621eb7603880f809.jpg?bc=0" alt="Bowls — DSC07907.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="28" data-arena-block="53775558"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775558/original_5f2dfbe824e0e73bebd6800c1f67a3dc.jpg?bc=0" aria-label="Bowls — 17 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775558/original_5f2dfbe824e0e73bebd6800c1f67a3dc.jpg?bc=0" alt="Bowls — DSC07888.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="62" data-arena-block="53775594"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775594/original_625bbcabe0422c5ff982a471aa41c206.jpg?bc=0" aria-label="Bowls — 18 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775594/original_625bbcabe0422c5ff982a471aa41c206.jpg?bc=0" alt="Bowls — DSC07929.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="67" data-arena-block="53775599"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775599/original_333ddfbd56e71de858597c48c9690b04.jpg?bc=0" aria-label="Bowls — 19 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775599/original_333ddfbd56e71de858597c48c9690b04.jpg?bc=0" alt="Bowls — DSC07934.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="70" data-arena-block="53775602"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775602/original_8b10a504070bc0ca037eb6e473cb8774.jpg?bc=0" aria-label="Bowls — 20 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775602/original_8b10a504070bc0ca037eb6e473cb8774.jpg?bc=0" alt="Bowls — DSC07940.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="59" data-arena-block="53775591"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775591/original_5abdbc5d0de6c27d0550abd265fc19fb.jpg?bc=0" aria-label="Bowls — 21 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775591/original_5abdbc5d0de6c27d0550abd265fc19fb.jpg?bc=0" alt="Bowls — DSC07925.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="60" data-arena-block="53775592"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775592/original_9ac23f6f4f52f264b04ace4f62e00d75.jpg?bc=0" aria-label="Bowls — 22 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775592/original_9ac23f6f4f52f264b04ace4f62e00d75.jpg?bc=0" alt="Bowls — DSC07926.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="25" data-arena-block="53775532"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775532/original_0937b3c3e752861a7acc0f872eee16b4.jpg?bc=0" aria-label="Bowls — 23 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775532/original_0937b3c3e752861a7acc0f872eee16b4.jpg?bc=0" alt="Bowls — DSC07882.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="26" data-arena-block="53775533"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775533/original_bb28929958d10a6f05ebc76a84f0fd08.jpg?bc=0" aria-label="Bowls — 24 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775533/original_bb28929958d10a6f05ebc76a84f0fd08.jpg?bc=0" alt="Bowls — DSC07883.jpg" loading="lazy" decoding="async"></a></figure>
+    <figure class="gallery-item" data-contact-number="35" data-arena-block="53775566"><a class="gallery-link" href="https://d2w9rnfcy7mm78.cloudfront.net/53775566/original_4eb0661bb84d70d72beadc3a487ab5a5.jpg?bc=0" aria-label="Bowls — 25 / 25"><img class="gallery-image" src="https://d2w9rnfcy7mm78.cloudfront.net/53775566/original_4eb0661bb84d70d72beadc3a487ab5a5.jpg?bc=0" alt="Bowls — DSC07895.jpg" loading="lazy" decoding="async"></a></figure>
+  </main>
+  <dialog id="bowls-lightbox" aria-label="Image viewer"><button class="bowls-close" type="button" aria-label="Close">×</button><button class="bowls-prev" type="button" aria-label="Previous image">‹</button><img alt=""><button class="bowls-next" type="button" aria-label="Next image">›</button><span id="bowls-count" aria-live="polite"></span></dialog>
+  <div class="site-footer-group">
+    <p class="project-bottom-meta"><span class="bowls-label" lang="id">PATUNG</span><span class="bowls-label" lang="en">SCULPTURE</span> / 2025–2026</p>
+    <nav class="year-timeline" aria-label="Project timeline by year">
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span data-i18n="titleArsipTerbagi">Arsip Terbagi</span>
+          <span>Dangdut Stereo — Petikan Sumatra</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2026/">2026</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Post-Acoustic Instrumentology: Dunia Dalam Suara</span>
+          <span data-i18n="titleProyeksiGerilya">Saat Adil Binasa, Setia Kekal Derita</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2025/">2025</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Jamu Keliling</span>
+          <span>Dangdut Stereo — Asian Improv aRTs Midwest</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2024/">2024</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span data-i18n="titleSuratJakarta">Surat Cinta Untuk Jakarta (Nota-nota Kolektif dari 2023-2026)</span>
+          <span>Erat</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2023/">2023</a>
+      </div>
+      <div class="year-timeline-item">
+        <div class="year-timeline-pinpoints">
+          <span>Rendang of Death</span>
+          <span>(VR) vj:play extended.asia</span>
+        </div>
+        <a class="year-timeline-year" href="/year/2020/">2020</a>
+      </div>
+    </nav>
+    <footer class="site-footer">
+    <a href="mailto:mechanicalresolution@gmail.com">mechanicalresolution@gmail.com</a>
+  </footer>
+  </div>
+
+  <script src="/js/language.js?v=film-nav-v1"></script>
+    <script src="/js/favicon-cycle.js?v=4"></script>
+<script src="/projects/bowls/gallery.js?v=1"></script>
+<script>function updateBowlsTitle(){document.title=(document.documentElement.lang==="en"?"Bowls":"Mangkuk")+" [2025–2026] — Resolusi Mekanika";}window.addEventListener("site-language-change",updateBowlsTitle);updateBowlsTitle();</script>
+  <button type="button" class="project-back-top" aria-label="Kembali ke atas" title="Kembali ke atas" hidden><svg width="15" height="19" viewBox="0 0 15 19" fill="none" aria-hidden="true"><path d="M7.5 17V2M2 7.5L7.5 2 13 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <script src="/js/project-scroll.js?v=2"></script>
+</body>
+</html>
