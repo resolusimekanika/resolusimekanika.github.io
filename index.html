@@ -174,6 +174,10 @@ html[lang="en"] .speakers-lang[lang="id"],html[lang="id"] .speakers-lang[lang="e
 #speakers h2 { font:inherit; font-size:15px; margin:0; }
 #speakers .speakers-close { background:none; color:#000; border:0; font:24px/1 Arial,sans-serif; padding:0 4px; cursor:pointer; }
 #speakers .speakers-photo { width:100%; height:auto; display:block; }
+#speakers .speakers-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+#speakers .speakers-photo-flipped { transform:scaleX(-1); }
+#speakers .speakers-links { display:flex; gap:12px; margin-top:8px; flex-wrap:wrap; }
+@media(max-width:640px){#speakers .speakers-pair{grid-template-columns:1fr}#speakers .speakers-photo-flipped{transform:none}}
 #speakers .speakers-photo:not([src]) { display:none; }
 #speakers .speakers-image-link { color:#000; font-size:12px; text-decoration:underline; }
 #speakers .speakers-specs { margin-top:20px; font-size:13px; line-height:1.5; }
@@ -221,7 +225,7 @@ html[lang="en"] .speakers-lang[lang="id"],html[lang="id"] .speakers-lang[lang="e
 
     <div class="project-grid" aria-label="Projects">
       <a class="project-card" href="#speakers" id="speakers-trigger" aria-haspopup="dialog">
-        <div class="project-image-wrap"><img class="project-image" data-arena-block="47767938" alt="Speakers [2026]"><div class="project-fallback" aria-hidden="true">SPEAKERS</div></div>
+        <div class="project-image-wrap"><img class="project-image" data-arena-block="47767872" alt="Speakers [2026]"><div class="project-fallback" aria-hidden="true">SPEAKERS</div></div>
         <div class="project-meta"><span class="project-title"><span class="speakers-lang" lang="id">Pengeras Suara</span><span class="speakers-lang" lang="en">Speakers</span></span><span class="project-year">2026</span></div>
       </a>
 
@@ -583,8 +587,11 @@ html[lang="en"] .speakers-lang[lang="id"],html[lang="id"] .speakers-lang[lang="e
   <script src="/js/language.js?v=film-nav-v1"></script>
   <dialog id="speakers" aria-labelledby="speakers-title">
 <header class="speakers-header"><h2 id="speakers-title"><span class="speakers-lang" lang="en">Speakers [2026]<br>Pengeras Suara</span><span class="speakers-lang" lang="id">Pengeras Suara [2026]<br>Speakers</span></h2><button class="speakers-close" type="button" aria-label="Close">×</button></header>
-<img class="speakers-photo" data-arena-block="47767938" alt="Speakers [2026]" decoding="async">
-<a class="speakers-image-link" href="https://www.are.na/block/47767938" target="_blank" rel="noopener noreferrer">Are.na</a>
+<div class="speakers-pair">
+<img class="speakers-photo" data-arena-block="47767872" alt="Speakers [2026] — left view" decoding="async">
+<img class="speakers-photo speakers-photo-flipped" data-arena-block="47767938" alt="Speakers [2026] — right view (mirrored)" decoding="async">
+</div>
+<div class="speakers-links"><a class="speakers-image-link" href="https://www.are.na/block/47767872" target="_blank" rel="noopener noreferrer">Are.na 1</a><a class="speakers-image-link" href="https://www.are.na/block/47767938" target="_blank" rel="noopener noreferrer">Are.na 2</a></div>
 <section class="speakers-specs">
 <div class="speakers-lang" lang="en"><h3>Artwork specifications</h3><dl><dt>Configuration</dt><dd>Wedge-shaped stereo speakers (left and right consoles)</dd>
 <dt>Placement</dt><dd>Multi-directional — vertical, horizontal, as floor monitors, or against wall corners</dd>
